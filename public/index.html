@@ -15,7 +15,7 @@
     }
 }
 
-#notificationsBtn.live-notification {
+.notification-button.live-notification {
     animation: mikiBellPulse 1s ease-in-out infinite;
 }
 
@@ -1845,7 +1845,7 @@ body.theme-chat #chat-tab button:not(.secondary) {
 
 
 /* Responsive Notifications and Settings panels */
-#notificationsPanel,
+.notification-panel,
 #settingsPanel {
     width: calc(100% - 32px);
     max-width: 1050px;
@@ -1853,7 +1853,7 @@ body.theme-chat #chat-tab button:not(.secondary) {
     min-width: 0;
 }
 @media (max-width: 600px) {
-    #notificationsPanel,
+    .notification-panel,
     #settingsPanel {
         width: 100%;
         margin: 0;
@@ -2730,7 +2730,7 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
 
 /* MIKICONNECT NOTIFICATIONS SCREEN LAYOUT */
 @media (max-width: 700px) {
-  #app-screen > #notificationsPanel:not(.hidden) {
+  #app-screen > .notification-panel:not(.hidden) {
     position: fixed !important;
     z-index: 1000 !important;
     top: 70px !important;
@@ -2883,6 +2883,14 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
 }
 
 
+
+.notification-button { position:relative; }
+.blue-star-icon { color:#258cff; font-size:24px; line-height:1; }
+.notification-badge {
+    position:absolute; top:-6px; right:-6px; min-width:20px; height:20px;
+    padding:2px 5px; border-radius:999px; background:#ff2a5f; color:#fff;
+    font-size:11px; display:flex; align-items:center; justify-content:center;
+}
 </style>
 </head>
 <body>
@@ -3336,7 +3344,8 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
     box-sizing: border-box !important;
   }
 
-  #app-screen > #notificationsPanel:not(.hidden),
+  #app-screen > #greenHeartNotificationsPanel:not(.hidden),
+#app-screen > #blueStarNotificationsPanel:not(.hidden),
   #app-screen > #settingsPanel:not(.hidden) {
     border: 0 !important;
     border-radius: 0 !important;
@@ -3465,7 +3474,8 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
     gap: 6px !important;
   }
 
-  #app-screen > header #notificationsBtn,
+  #app-screen > header #greenHeartNotificationsBtn,
+#app-screen > header #blueStarNotificationsBtn,
   #app-screen > header #settingsBtn {
     width: 42px !important;
     min-width: 42px !important;
@@ -3479,11 +3489,6 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
     background: transparent !important;
     border: 1px solid rgba(255,255,255,.12) !important;
     box-shadow: none !important;
-  }
-
-  #app-screen > header #notificationsBtn svg {
-    width: 23px !important;
-    height: 23px !important;
   }
 
   #app-screen > header #settingsBtn {
@@ -4267,6 +4272,39 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
     }
 }
 
+
+/* Compact blue notification screen */
+#blueStarNotificationsPanel > .row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+}
+#blueStarNotificationsPanel > .row h3 {
+    font-size: 18px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+#blueStarNotificationsPanel > .row button {
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    padding: 7px 9px !important;
+    flex-shrink: 0 !important;
+}
+@media (max-width: 700px) {
+    #app-screen > #blueStarNotificationsPanel:not(.hidden) {
+        left: 8px !important;
+        right: 8px !important;
+        width: calc(100% - 16px) !important;
+        top: 76px !important;
+        bottom: 82px !important;
+        padding: 12px !important;
+        border-radius: 14px !important;
+        box-sizing: border-box !important;
+    }
+}
+
 </style>
 
     <div id="mikiAppDialog" class="miki-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mikiAppDialogTitle">
@@ -4361,13 +4399,13 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             <div class="header-actions">
                 <span id="userLabel" class="muted small"></span>
 
-                <button id="notificationsBtn" class="secondary" style="width:auto; padding:8px 12px; position:relative; display:inline-flex; align-items:center; justify-content:center;">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
-                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                        <path d="M10 21h4"/>
-                        <path d="M12 2v1"/>
-                    </svg>
-                    <span id="notificationBadge" class="hidden" style="position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; padding:2px 5px; border-radius:999px; background:#ff2a5f; color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center;">0</span>
+                <button id="greenHeartNotificationsBtn" class="secondary notification-button" aria-label="Green Heart notifications" title="Green Heart notifications">
+                    💚
+                    <span id="greenHeartNotificationBadge" class="hidden notification-badge">0</span>
+                </button>
+                <button id="blueStarNotificationsBtn" class="secondary notification-button" aria-label="Blue Star notifications" title="Blue Star notifications">
+                <span class="blue-star-icon">★︎</span>
+                <span id="blueStarNotificationBadge" class="hidden notification-badge">0</span>
                 </button>
 
                 <button id="settingsBtn" class="secondary" aria-label="Settings" title="Settings" style="width:auto; padding:8px 12px;">
@@ -4382,22 +4420,24 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             </div>
         </header>
 
-        <div id="notificationsPanel" class="card hidden" style="max-width:1050px; margin:16px auto 0; position:relative;">
+        <div id="greenHeartNotificationsPanel" class="card hidden notification-panel" style="max-width:1050px; margin:16px auto 0; position:relative;">
             <div class="row between">
-                <div>
-                    <h3 style="margin:0;">Super Sparks</h3>
-
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;">
-
-
-                </div>
+                <h3 style="margin:0;">💚 Green Heart Notifications</h3>
+                <button type="button" id="markAllGreenHeartNotificationsBtn" class="secondary hidden">Mark all read</button>
             </div>
-            <div id="notificationsList" style="margin-top:14px;">
+            <div id="greenHeartNotificationsList" style="margin-top:14px;">
                 <p class="muted">No notifications yet.</p>
             </div>
         </div>
-
+        <div id="blueStarNotificationsPanel" class="card hidden notification-panel" style="max-width:1050px; margin:16px auto 0; position:relative;">
+            <div class="row between">
+                <h3 style="margin:0;">Notification</h3>
+                <button type="button" id="markAllBlueStarNotificationsBtn" class="secondary hidden">Mark all read</button>
+            </div>
+            <div id="blueStarNotificationsList" style="margin-top:14px;">
+                <p class="muted">No notifications yet.</p>
+            </div>
+        </div>
         <div id="accountInfoScreen" class="card hidden settings-subscreen" style="max-width:1050px; margin:16px auto 0; position:relative;">
             <div>
                 <h3 style="margin:0;">Account Information</h3>
@@ -5541,6 +5581,22 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             });
         }
 
+        let sparkFeedbackTimeout;
+
+        function showSparkFeedback(message) {
+            const feedback = document.getElementById("sparkFeedback");
+            if (!feedback) return;
+
+            clearTimeout(sparkFeedbackTimeout);
+            feedback.textContent = message;
+
+            sparkFeedbackTimeout = setTimeout(() => {
+                if (feedback.textContent === message) {
+                    feedback.textContent = "";
+                }
+            }, 3000);
+        }
+
         async function handleSuperSpark() {
             const profile = sparkProfiles[sparkIndex];
             if (!profile?.id) return;
@@ -5558,22 +5614,12 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
                     method: "POST"
                 });
 
-                const feedback = document.getElementById("sparkFeedback");
-                if (feedback) feedback.textContent = "Mutual Spark";
+                showSparkFeedback(data.message || "⭐ Super Spark sent!");
 
                 showSuperSparkStars(button);
 
-                sparkBrowseHistory.push(sparkIndex);
-                sparkIndex += 1;
-
                 if (data.mutual) {
                     await loadMutualSparks();
-                }
-
-                if (sparkIndex >= sparkProfiles.length) {
-                    await loadSparkProfiles();
-                } else {
-                    showSparkProfile();
                 }
             } catch (error) {
                 showMikiAppDialog({
@@ -5627,26 +5673,14 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
                     method: "POST"
                 });
 
-                const feedback = document.getElementById("sparkFeedback");
-                if (feedback) {
-                    feedback.textContent = "Vibes";
-                }
+                showSparkFeedback("Vibes");
 
                 if (data.alreadySparked) {
                     showGreenSparkHearts(button);
                 }
 
-                sparkBrowseHistory.push(sparkIndex);
-                sparkIndex += 1;
-
                 if (data.mutual) {
                     await loadMutualSparks();
-                }
-
-                if (sparkIndex >= sparkProfiles.length) {
-                    await loadSparkProfiles();
-                } else {
-                    showSparkProfile();
                 }
             } catch (error) {
                 showMikiAppDialog({
@@ -8196,10 +8230,13 @@ privateVoiceButton?.addEventListener(
             }
 
             if (tabId !== "sparks-tab") {
-                const notificationsPanel = document.getElementById("notificationsPanel");
+                const greenHeartPanel = document.getElementById("greenHeartNotificationsPanel");
+                const blueStarPanel = document.getElementById("blueStarNotificationsPanel");
                 const settingsPanel = document.getElementById("settingsPanel");
 
-                if (notificationsPanel) notificationsPanel.classList.add("hidden");
+                if (greenHeartPanel) greenHeartPanel.classList.add("hidden");
+
+                if (blueStarPanel) blueStarPanel.classList.add("hidden");
                 if (settingsPanel) settingsPanel.classList.add("hidden");
             }
 
@@ -8267,13 +8304,15 @@ privateVoiceButton?.addEventListener(
             const settingsPanel = document.getElementById('settingsPanel');
             const mainNav = document.querySelector('.nav-tabs');
             const headerActions = document.querySelector('.header-actions');
-            const notificationsPanel = document.getElementById('notificationsPanel');
+            const greenHeartPanel = document.getElementById("greenHeartNotificationsPanel");
+            const blueStarPanel = document.getElementById("blueStarNotificationsPanel");
 
             if (!settingsPanel) return;
 
             if (mainNav) mainNav.classList.add('hidden');
             if (headerActions) headerActions.classList.add('hidden');
-            if (notificationsPanel) notificationsPanel.classList.add('hidden');
+            if (greenHeartPanel) greenHeartPanel.classList.add("hidden");
+            if (blueStarPanel) blueStarPanel.classList.add("hidden");
 
             settingsPanel.classList.add('hidden');
 
@@ -8588,15 +8627,13 @@ privateVoiceButton?.addEventListener(
             // Clear account-specific Spark state when switching accounts.
             sparkProfiles = [];
             sparkIndex = 0;
-            notifications = [];
-            updateNotificationBadge(0);
-
-            const notificationPanel =
-                document.getElementById('notificationsPanel');
-
-            if (notificationPanel) {
-                notificationPanel.classList.add('hidden');
-            }
+            greenHeartNotifications = [];
+            blueStarNotifications = [];
+            activeNotificationKind = null;
+            updateNotificationBadge('green-heart');
+            updateNotificationBadge('blue-star');
+            document.getElementById('greenHeartNotificationsPanel')?.classList.add('hidden');
+            document.getElementById('blueStarNotificationsPanel')?.classList.add('hidden');
 
             if (socket) {
                 socket.disconnect();
@@ -8643,15 +8680,13 @@ privateVoiceButton?.addEventListener(
                 me = null;
                 sparkProfiles = [];
                 sparkIndex = 0;
-                notifications = [];
-                updateNotificationBadge(0);
-
-                const notificationPanel =
-                    document.getElementById('notificationsPanel');
-
-                if (notificationPanel) {
-                    notificationPanel.classList.add('hidden');
-                }
+                greenHeartNotifications = [];
+            blueStarNotifications = [];
+            activeNotificationKind = null;
+            updateNotificationBadge('green-heart');
+            updateNotificationBadge('blue-star');
+            document.getElementById('greenHeartNotificationsPanel')?.classList.add('hidden');
+            document.getElementById('blueStarNotificationsPanel')?.classList.add('hidden');
 
                 if (socket) {
                     socket.disconnect();
@@ -8707,256 +8742,329 @@ privateVoiceButton?.addEventListener(
             });
         }
 
-        let notifications = [];
+        
+let greenHeartNotifications = [];
+let blueStarNotifications = [];
+let activeNotificationKind = null;
+let notificationsReturnTab = null;
 
-        function updateNotificationBadge(unreadCount) {
-            const badge = document.getElementById('notificationBadge');
-            if (!badge) return;
-
-            const count = Number(unreadCount || 0);
-            const notificationsBtn = document.getElementById('notificationsBtn');
-
-            if (count > 0) {
-                notificationsBtn?.classList.add('live-notification');
-                badge.textContent = count > 99 ? '99+' : String(count);
-                badge.classList.remove('hidden');
-            } else {
-                notificationsBtn?.classList.remove('live-notification');
-                badge.textContent = '0';
-                badge.classList.add('hidden');
-            }
+function notificationConfig(kind) {
+    return kind === 'green-heart'
+        ? {
+            array: greenHeartNotifications,
+            list: 'greenHeartNotificationsList',
+            badge: 'greenHeartNotificationBadge',
+            button: 'greenHeartNotificationsBtn',
+            panel: 'greenHeartNotificationsPanel',
+            markAll: 'markAllGreenHeartNotificationsBtn',
+            endpoint: '/api/notifications/green-heart'
         }
+        : {
+            array: blueStarNotifications,
+            list: 'blueStarNotificationsList',
+            badge: 'blueStarNotificationBadge',
+            button: 'blueStarNotificationsBtn',
+            panel: 'blueStarNotificationsPanel',
+            markAll: 'markAllBlueStarNotificationsBtn',
+            endpoint: '/api/notifications/blue-star'
+        };
+}
 
-        function renderNotifications() {
-            const list = document.getElementById('notificationsList');
-            if (!list) return;
+function updateNotificationBadge(kind) {
+    const config = notificationConfig(kind);
+    const badge = document.getElementById(config.badge);
+    const button = document.getElementById(config.button);
+    if (!badge) return;
 
-            list.innerHTML = '';
+    const count = config.array.filter(item => !item.read).length;
+    badge.textContent = count > 99 ? '99+' : String(count);
+    badge.classList.toggle('hidden', count === 0);
+    button?.classList.toggle('live-notification', count > 0);
+}
 
-            if (!notifications.length) {
-                const empty = document.createElement('p');
-                empty.className = 'muted';
-                empty.textContent = 'No Super Sparks yet.';
-                list.appendChild(empty);
-                updateNotificationBadge(0);
-                return;
-            }
+function renderNotifications(kind) {
+    const config = notificationConfig(kind);
+    const list = document.getElementById(config.list);
+    if (!list) return;
 
-            const unreadCount = notifications.filter(notification => !notification.read).length;
-            const markAllBtn = document.getElementById('markAllNotificationsBtn');
-            if (markAllBtn) markAllBtn.classList.toggle('hidden', unreadCount === 0);
+    const items = config.array;
+    const unreadCount = items.filter(item => !item.read).length;
+    const markAllBtn = document.getElementById(config.markAll);
+    if (markAllBtn) markAllBtn.classList.toggle('hidden', unreadCount === 0);
 
-            notifications.forEach(notification => {
-                const item = document.createElement('div');
-                item.className = 'card';
-                item.style.margin = '0 0 10px';
-                item.style.cursor = notification.read ? 'default' : 'pointer';
+    list.innerHTML = '';
+    if (!items.length) {
+        const empty = document.createElement('p');
+        empty.className = 'muted';
+        empty.textContent = 'No notifications yet.';
+        list.appendChild(empty);
+        updateNotificationBadge(kind);
+        return;
+    }
 
-                if (!notification.read) {
-                    item.style.borderColor = '#ff2a5f';
-                }
+    items.forEach(notification => {
+        const item = document.createElement('div');
+        item.className = 'card';
+        item.style.cssText = 'margin:0 0 10px;'
 
-                const row = document.createElement('div');
-                row.style.cssText = 'display:flex;align-items:center;gap:12px;';
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;gap:12px;';
 
-                const avatar = document.createElement('div');
-                avatar.style.cssText = 'width:50px;height:50px;min-width:50px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.06);font-size:22px;';
+        const avatar = document.createElement('div');
+        avatar.style.cssText = 'width:50px;height:50px;min-width:50px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.06);font-size:22px;';
+        avatar.textContent = '👤';
+
+        if (notification.actorAvatar) {
+            const image = document.createElement('img');
+            image.src = notification.actorAvatar;
+            image.alt = '';
+            image.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+            image.onerror = () => {
+                image.remove();
                 avatar.textContent = '👤';
+            };
+            avatar.textContent = '';
+            avatar.appendChild(image);
+        }
 
-                if (notification.actorAvatar) {
-                    const image = document.createElement('img');
-                    image.src = notification.actorAvatar;
-                    image.alt = '';
-                    image.style.cssText = 'width:100%;height:100%;object-fit:cover;';
-                    image.onerror = () => {
-                        image.remove();
-                        avatar.textContent = '👤';
-                    };
-                    avatar.textContent = '';
-                    avatar.appendChild(image);
-                }
+        const content = document.createElement('div');
+        content.style.cssText = 'flex:1;min-width:0;';
+        const message = document.createElement('div');
+        message.textContent = notification.message || 'New MikiConnect activity.';
+        const time = document.createElement('div');
+        time.className = 'muted small';
+        time.style.marginTop = '6px';
+        const date = notification.createdAt ? new Date(notification.createdAt) : null;
+        time.textContent = date && !Number.isNaN(date.getTime())
+            ? date.toLocaleString() : '';
 
-                const content = document.createElement('div');
-                content.style.cssText = 'flex:1;min-width:0;';
+        content.appendChild(message);
+        content.appendChild(time);
+        row.appendChild(avatar);
+        row.appendChild(content);
+        item.appendChild(row);
 
-                const message = document.createElement('div');
-                message.textContent = notification.message || 'New MikiConnect activity.';
+        if (notification.actorId) {
+            const actions = document.createElement('div');
+            actions.style.cssText = 'display:flex;gap:10px;margin-top:12px;';
 
-                const time = document.createElement('div');
-                time.className = 'muted small';
-                time.style.marginTop = '6px';
+            const actionButton = document.createElement('button');
+            actionButton.type = 'button';
+            actionButton.className = 'secondary';
+            actionButton.style.cssText = 'flex:1;margin:0;';
 
-                const date = notification.createdAt
-                    ? new Date(notification.createdAt)
-                    : null;
+            actionButton.textContent = kind === 'green-heart'
+                ? '💚 Spark Back'
+                : 'Likes back';
 
-                time.textContent =
-                    date && !Number.isNaN(date.getTime())
-                        ? date.toLocaleString()
-                        : '';
+            if (kind === 'blue-star') {
+                actionButton.style.background = '#087cff';
+                actionButton.style.borderColor = '#087cff';
+                actionButton.style.color = '#ffffff';
+            }
 
-                content.appendChild(message);
-                content.appendChild(time);
-                row.appendChild(avatar);
-                row.appendChild(content);
-                item.appendChild(row);
+            actionButton.addEventListener('click', async (event) => {
+                event.stopPropagation();
+                if (actionButton.disabled) return;
 
-                if (['spark', 'super_spark'].includes(notification.type) && notification.actorId) {
-                    item.style.cursor = 'pointer';
-                    item.addEventListener('click', async () => {
-                        if (item.dataset.opening === 'true') return;
-                        item.dataset.opening = 'true';
+                actionButton.disabled = true;
+                try {
+                    const actionPath = kind === 'green-heart'
+                        ? '/api/spark/'
+                        : '/api/super-spark/';
 
-                        try {
-                            await openPrivateChat({
-                                id: notification.actorId,
-                                username: notification.actorUsername || 'MikiConnect member',
-                                avatar: notification.actorAvatar || ''
-                            });
+                    const result = await api(
+                        `${actionPath}${encodeURIComponent(notification.actorId)}`,
+                        { method: 'POST' }
+                    );
 
-                            await api(`/api/notifications/${notification.id}`, {
-                                method: 'DELETE'
-                            });
-
-                            notifications = notifications.filter(
-                                entry => entry.id !== notification.id
-                            );
-                            renderNotifications();
-                        } catch (error) {
-                            console.error('Unable to open Spark sender chat or clear alert:', error);
-                            item.dataset.opening = 'false';
-                        }
+                    await api(`${config.endpoint}/${notification.id}`, {
+                        method: 'DELETE'
                     });
-                } else if (!notification.read) {
-                    item.addEventListener('click', async () => {
-                        await markNotificationRead(notification.id);
+
+                    if (kind === 'green-heart') {
+                        greenHeartNotifications = greenHeartNotifications.filter(
+                            entry => entry.id !== notification.id
+                        );
+                    } else {
+                        blueStarNotifications = blueStarNotifications.filter(
+                            entry => entry.id !== notification.id
+                        );
+                    }
+
+                    renderNotifications(kind);
+
+                    if (result.mutual) await loadMutualSparks();
+                } catch (error) {
+                    console.error('Likes back failed:', error);
+                    showMikiAppDialog({
+                        title: 'Likes back',
+                        message: error.message || 'Unable to send Likes back.',
+                        icon: '⚠️',
+                        confirmText: 'OK',
+                        showCancel: false
                     });
+                    actionButton.disabled = false;
                 }
-
-                list.appendChild(item);
             });
 
-            updateNotificationBadge(
-                notifications.filter(notification => !notification.read).length
-            );
-        }
+            actions.appendChild(actionButton);
 
-        async function loadNotifications() {
-            try {
-                const data = await api('/api/notifications');
-                notifications = Array.isArray(data.notifications)
-                    ? data.notifications
-                    : [];
+            if (kind === 'blue-star') {
+                const dismissButton = document.createElement('button');
+                dismissButton.type = 'button';
+                dismissButton.className = 'secondary';
+                dismissButton.textContent = '✕';
+                dismissButton.setAttribute('aria-label', 'Dismiss notification');
+                dismissButton.title = 'Dismiss notification';
+                dismissButton.style.cssText =
+                    'width:44px;min-width:44px;margin:0;color:#ffffff;';
 
-                renderNotifications();
-            } catch (err) {
-                console.warn('Unable to load notifications:', err.message);
-            }
-        }
-
-        async function markNotificationRead(notificationId) {
-            try {
-                await api(`/api/notifications/${notificationId}/read`, {
-                    method: 'POST'
+                dismissButton.addEventListener('click', async (event) => {
+                    event.stopPropagation();
+                    dismissButton.disabled = true;
+                    try {
+                        await api(`${config.endpoint}/${notification.id}`, {
+                            method: 'DELETE'
+                        });
+                        blueStarNotifications = blueStarNotifications.filter(
+                            entry => entry.id !== notification.id
+                        );
+                        renderNotifications('blue-star');
+                    } catch (error) {
+                        console.error('Unable to dismiss notification:', error);
+                        dismissButton.disabled = false;
+                        showMikiAppDialog({
+                            title: 'Notification',
+                            message: error.message || 'Unable to dismiss notification.',
+                            icon: '⚠️',
+                            confirmText: 'OK',
+                            showCancel: false
+                        });
+                    }
                 });
 
-                const notification = notifications.find(
-                    item => item.id === notificationId
-                );
-
-                if (notification) {
-                    notification.read = true;
-                }
-
-                renderNotifications();
-            } catch (err) {
-                console.warn('Unable to mark notification read:', err.message);
+                actions.appendChild(dismissButton);
             }
+
+            item.appendChild(actions);
         }
 
-        async function markAllNotificationsRead() {
-            try {
-                await api('/api/notifications/read-all', {
-                    method: 'POST'
-                });
+        list.appendChild(item);
+    });
 
-                notifications.forEach(notification => {
-                    notification.read = true;
-                });
+    updateNotificationBadge(kind);
+}
 
-                renderNotifications();
-            } catch (err) {
-                console.warn('Unable to mark notifications read:', err.message);
-            }
+async function loadTypedNotifications(kind) {
+    const config = notificationConfig(kind);
+    try {
+        const data = await api(config.endpoint);
+        const items = Array.isArray(data.notifications) ? data.notifications : [];
+        if (kind === 'green-heart') greenHeartNotifications = items;
+        else blueStarNotifications = items;
+        renderNotifications(kind);
+    } catch (err) {
+        console.warn(`Unable to load ${kind} notifications:`, err.message);
+    }
+}
+
+async function loadNotifications() {
+    await Promise.all([
+        loadTypedNotifications('green-heart'),
+        loadTypedNotifications('blue-star')
+    ]);
+}
+
+async function markNotificationRead(kind, notificationId) {
+    const config = notificationConfig(kind);
+    try {
+        await api(`${config.endpoint}/${notificationId}/read`, { method: 'POST' });
+        const items = kind === 'green-heart'
+            ? greenHeartNotifications : blueStarNotifications;
+        const notification = items.find(item => item.id === notificationId);
+        if (notification) notification.read = true;
+        renderNotifications(kind);
+    } catch (err) {
+        console.warn(`Unable to mark ${kind} notification read:`, err.message);
+    }
+}
+
+async function markAllNotificationsRead(kind) {
+    const config = notificationConfig(kind);
+    try {
+        await api(`${config.endpoint}/read-all`, { method: 'POST' });
+        if (kind === 'green-heart') {
+            greenHeartNotifications.forEach(item => { item.read = true; });
+        } else {
+            blueStarNotifications.forEach(item => { item.read = true; });
         }
+        renderNotifications(kind);
+    } catch (err) {
+        console.warn(`Unable to mark ${kind} notifications read:`, err.message);
+    }
+}
 
-        let notificationsReturnTab = null;
+function showNotificationPanel(kind) {
+    const config = notificationConfig(kind);
+    const panel = document.getElementById(config.panel);
+    if (!panel) return;
 
-        function showNotificationPanel() {
-            const panel = document.getElementById('notificationsPanel');
-            if (!panel) return;
+    if (activeNotificationKind === kind && !panel.classList.contains('hidden')) {
+        closeNotificationScreen();
+        return;
+    }
 
-            // Tapping the bell again closes Notifications and returns to Spark.
-            if (!panel.classList.contains('hidden')) {
-                notificationsReturnTab = 'sparks-tab';
-                closeNotificationScreen();
-                return;
-            }
+    document.getElementById('greenHeartNotificationsPanel')?.classList.add('hidden');
+    document.getElementById('blueStarNotificationsPanel')?.classList.add('hidden');
 
-            // Always return to Spark when the bell opens Notifications.
-            notificationsReturnTab = 'sparks-tab';
+    activeNotificationKind = kind;
+    notificationsReturnTab = 'sparks-tab';
 
-            const mainNav = document.querySelector('.nav-tabs');
-            const settingsPanel = document.getElementById('settingsPanel');
+    const mainNav = document.querySelector('.nav-tabs');
+    const settingsPanel = document.getElementById('settingsPanel');
+    if (mainNav) mainNav.classList.add('hidden');
+    if (settingsPanel) settingsPanel.classList.add('hidden');
 
-            if (mainNav) mainNav.classList.add('hidden');
-            if (settingsPanel) settingsPanel.classList.add('hidden');
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
 
-            document.querySelectorAll('.tab-content').forEach(tab => {
-                tab.classList.remove('active');
-            });
-            document.querySelectorAll('.nav-tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
+    panel.classList.remove('hidden');
+    if (!history.state || history.state.mikiNotifications !== true) {
+        history.pushState({
+            mikiNotifications: true,
+            returnTab: notificationsReturnTab
+        }, '', '#notifications');
+    }
 
-            panel.classList.remove('hidden');
+    loadTypedNotifications(kind);
+}
 
-            if (!history.state || history.state.mikiNotifications !== true) {
-                history.pushState(
-                    {
-                        mikiNotifications: true,
-                        returnTab: notificationsReturnTab
-                    },
-                    '',
-                    '#notifications'
-                );
-            }
+function closeNotificationScreen(fromBack = false) {
+    const greenPanel = document.getElementById('greenHeartNotificationsPanel');
+    const bluePanel = document.getElementById('blueStarNotificationsPanel');
+    const isOpen = (greenPanel && !greenPanel.classList.contains('hidden')) ||
+        (bluePanel && !bluePanel.classList.contains('hidden'));
 
-            loadNotifications();
-        }
+    if (!isOpen) return false;
 
-        function closeNotificationScreen(fromBack = false) {
-            const panel = document.getElementById('notificationsPanel');
-            if (!panel || panel.classList.contains('hidden')) return false;
+    greenPanel?.classList.add('hidden');
+    bluePanel?.classList.add('hidden');
 
-            panel.classList.add('hidden');
+    const returnTab = notificationsReturnTab || 'radar-tab';
+    notificationsReturnTab = null;
+    activeNotificationKind = null;
 
-            const returnTab = notificationsReturnTab || 'radar-tab';
-            notificationsReturnTab = null;
+    if (fromBack) {
+        switchTab(returnTab, { fromBack: true });
+    } else {
+        switchTab(returnTab);
+        if (history.state && history.state.mikiNotifications === true) history.back();
+    }
+    return true;
+}
 
-            if (fromBack) {
-                switchTab(returnTab, { fromBack: true });
-            } else {
-                switchTab(returnTab);
-                if (history.state && history.state.mikiNotifications === true) {
-                    history.back();
-                }
-            }
-
-            return true;
-        }
-
-        let sparkPopupTimer = null;
+let sparkPopupTimer = null;
 
         function showSparkNotificationPopup(notification = {}) {
             const existing = document.getElementById('sparkNotificationPopup');
@@ -9115,19 +9223,31 @@ privateVoiceButton?.addEventListener(
                 socket.on('notification', notification => {
                     if (!notification || !notification.id) return;
 
-                    // Keep the bell inbox strictly for Super Sparks.
-                    if (notification.type === 'super_spark') {
-                        const existingIndex = notifications.findIndex(
+                    // Route each notification type into its own list.
+                    if (notification.type === 'spark') {
+                        const existingIndex = greenHeartNotifications.findIndex(
                             item => item.id === notification.id
                         );
 
                         if (existingIndex >= 0) {
-                            notifications[existingIndex] = notification;
+                            greenHeartNotifications[existingIndex] = notification;
                         } else {
-                            notifications.unshift(notification);
+                            greenHeartNotifications.unshift(notification);
                         }
 
-                        renderNotifications();
+                        renderNotifications('green-heart');
+                    } else if (notification.type === 'super_spark') {
+                        const existingIndex = blueStarNotifications.findIndex(
+                            item => item.id === notification.id
+                        );
+
+                        if (existingIndex >= 0) {
+                            blueStarNotifications[existingIndex] = notification;
+                        } else {
+                            blueStarNotifications.unshift(notification);
+                        }
+
+                        renderNotifications('blue-star');
                     }
 
                     // Preserve existing Spark toast behavior separately.
@@ -9442,7 +9562,7 @@ privateVoiceButton?.addEventListener(
                         autocomplete: 'email'
                     }
                 ],
-                'Send Code',
+                'Send Reset Link',
                 async (values, error, overlay) => {
                     if (!values.email) {
                         throw new Error('Please enter your email address.');
@@ -9454,119 +9574,18 @@ privateVoiceButton?.addEventListener(
                         body: JSON.stringify({ email: values.email })
                     });
 
-                    error.style.color = '#8ff0b0';
-                    error.textContent =
-                        data.message ||
-                        'If an account exists for that email, a 6-digit reset code has been sent.';
-
                     setTimeout(() => {
                         overlay.remove();
+                        const notice = document.getElementById('authError');
+                        const message = 'If an account exists for that email, a password reset link has been sent. Please check your inbox.';
+                        notice.style.color = '#ffffff';
+                        notice.textContent = message;
 
-                        const screenCode = data.mode === 'screen' ? String(data.resetCode || '') : '';
-
-                        showAuthDialog(
-                            'Enter your reset code',
-                            [
-                                {
-                                    name: 'code',
-                                    label: '6-digit verification code',
-                                    type: 'text',
-                                    placeholder: 'Enter 6-digit code',
-                                    autocomplete: 'one-time-code',
-                                    inputmode: 'numeric'
-                                }
-                            ],
-                            'Verify Code',
-                            async (codeValues, codeError, codeOverlay) => {
-                                if (!/^\d{6}$/.test(codeValues.code)) {
-                                    throw new Error('Please enter the 6-digit code from your email.');
-                                }
-
-                                const verifyData = await api('/api/auth/verify-reset-code', {
-                                    method: 'POST',
-                                    headers: { 'Content-Type': 'application/json' },
-                                    body: JSON.stringify({
-                                        email: values.email,
-                                        code: codeValues.code
-                                    })
-                                });
-
-                                codeError.style.color = '#8ff0b0';
-                                codeError.textContent =
-                                    verifyData.message ||
-                                    'Code verified. You can now choose a new password.';
-
-                                setTimeout(() => {
-                                    codeOverlay.remove();
-
-                                    showAuthDialog(
-                                        'Create a new password',
-                                        [
-                                            {
-                                                name: 'newPassword',
-                                                label: 'New password',
-                                                type: 'password',
-                                                placeholder: 'Choose a new password',
-                                                autocomplete: 'new-password'
-                                            },
-                                            {
-                                                name: 'confirmPassword',
-                                                label: 'Confirm new password',
-                                                type: 'password',
-                                                placeholder: 'Enter the new password again',
-                                                autocomplete: 'new-password'
-                                            }
-                                        ],
-                                        'Reset Password',
-                                        async (passwordValues, passwordError, passwordOverlay) => {
-                                            if (
-                                                !passwordValues.newPassword ||
-                                                !passwordValues.confirmPassword
-                                            ) {
-                                                throw new Error('Please complete both password fields.');
-                                            }
-
-                                            if (
-                                                passwordValues.newPassword.length < 6 ||
-                                                passwordValues.newPassword.length > 12
-                                            ) {
-                                                throw new Error(
-                                                    'New password must be between 6 and 12 characters.'
-                                                );
-                                            }
-
-                                            if (
-                                                passwordValues.newPassword !==
-                                                passwordValues.confirmPassword
-                                            ) {
-                                                throw new Error('New passwords do not match.');
-                                            }
-
-                                            const resetData = await api('/api/auth/reset-password', {
-                                                method: 'POST',
-                                                headers: { 'Content-Type': 'application/json' },
-                                                body: JSON.stringify({
-                                                    newPassword: passwordValues.newPassword
-                                                })
-                                            });
-
-                                            passwordError.style.color = '#8ff0b0';
-                                            passwordError.textContent =
-                                                resetData.message ||
-                                                'Password reset successful. You can now log in.';
-
-                                            setTimeout(() => {
-                                                passwordOverlay.remove();
-
-                                                document.getElementById('authError').textContent =
-                                                    'Password reset successful. You can now log in.';
-                                            }, 1600);
-                                        }
-                                    );
-                                }, 700);
-                            },
-                            { resetCode: screenCode }
-                        );
+                        setTimeout(() => {
+                            if (notice.textContent === message) {
+                                notice.textContent = '';
+                            }
+                        }, 60000);
                     }, 1200);
                 }
             );
@@ -9709,15 +9728,11 @@ privateVoiceButton?.addEventListener(
 
 
         document.addEventListener('DOMContentLoaded', () => {
-            const notificationsBtn =
-                document.getElementById('notificationsBtn');
+            document.getElementById('greenHeartNotificationsBtn')
+                ?.addEventListener('click', () => showNotificationPanel('green-heart'));
 
-            if (notificationsBtn) {
-                notificationsBtn.addEventListener(
-                    'click',
-                    showNotificationPanel
-                );
-            }
+            document.getElementById('blueStarNotificationsBtn')
+                ?.addEventListener('click', () => showNotificationPanel('blue-star'));
 
             const backFromNotificationsBtn =
                 document.getElementById('backFromNotificationsBtn');
@@ -9728,15 +9743,11 @@ privateVoiceButton?.addEventListener(
                 });
             }
 
-            const markAllBtn =
-                document.getElementById('markAllNotificationsBtn');
+            document.getElementById('markAllGreenHeartNotificationsBtn')
+                ?.addEventListener('click', () => markAllNotificationsRead('green-heart'));
 
-            if (markAllBtn) {
-                markAllBtn.addEventListener(
-                    'click',
-                    markAllNotificationsRead
-                );
-            }
+            document.getElementById('markAllBlueStarNotificationsBtn')
+                ?.addEventListener('click', () => markAllNotificationsRead('blue-star'));
 
             const toggle = document.getElementById('togglePasswordBtn');
             if (toggle) {
@@ -9773,11 +9784,13 @@ privateVoiceButton?.addEventListener(
 
                     const mainNav = document.querySelector(".nav-tabs");
                     const headerActions = document.querySelector(".header-actions");
-                    const notificationsPanel = document.getElementById("notificationsPanel");
+                    const greenHeartPanel = document.getElementById("greenHeartNotificationsPanel");
+                    const blueStarPanel = document.getElementById("blueStarNotificationsPanel");
 
                     if (mainNav) mainNav.classList.add("hidden");
                     if (headerActions) headerActions.classList.add("hidden");
-                    if (notificationsPanel) notificationsPanel.classList.add("hidden");
+                    if (greenHeartPanel) greenHeartPanel.classList.add("hidden");
+                    if (blueStarPanel) blueStarPanel.classList.add("hidden");
 
                     document.querySelectorAll(".tab-content").forEach(tab => {
                         tab.classList.remove("active");

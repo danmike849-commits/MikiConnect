@@ -24,20 +24,41 @@ function getFrom() {
 }
 
 async function sendEmail({ to, subject, html, text }) {
-  const resend = getResend();
+  const recipient = String(to || '').trim();
+  const admin = String(process.env.RESEND_ADMIN_EMAIL || '').trim().toLowerCase();
 
-  const result = await resend.emails.send({
-    from: getFrom(),
-    to: [to],
-    subject,
-    html,
-    text
-  });
+  if (!recipient) throw new Error('Email recipient is missing.');
 
-  if (result && result.error) {
-    throw new Error(result.error.message || 'Resend rejected the email');
+  if (admin && recipient.toLowerCase() === admin) {
+    const result = await getResend().emails.send({
+      from: getFrom(), to: [recipient], subject, html, text
+    });
+    if (result && result.error) {
+      throw new Error(result.error.message || 'Resend rejected the email');
+    }
+    return result;
   }
 
+  const user = String(process.env.EMAIL_USER || '').trim();
+  const pass = String(process.env.EMAIL_PASS || '').replace(/\s+/g, '');
+  if (!user || !pass) throw new Error('Gmail SMTP credentials are missing.');
+
+  const transporter = require('nodemailer').createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: { user, pass }
+  });
+
+  const result = await transporter.sendMail({
+    from: '"MikiConnect Support" <' + user + '>',
+    to: recipient, subject, html, text
+  });
+  console.log("[EMAIL DELIVERY]", {
+    accepted: result.accepted.length,
+    rejected: result.rejected.length,
+    messageId: result.messageId
+  });
   return result;
 }
 
@@ -141,15 +162,8 @@ async function sendPasswordResetEmail({
       </a>
     </p>
 
-    <p>Or use this 6-digit reset code:</p>
-
-    <div style="font-size:32px;letter-spacing:8px;font-weight:bold;text-align:center;padding:18px;background:#f3f0ff;border-radius:12px">
-      ${resetCode}
-    </div>
-
     <p style="font-size:14px;color:#666">
-      The code expires in 10 minutes. The reset link expires in 10 minutes.
-      You only need to use one method.
+      This password reset link expires in 10 minutes and can only be used once.
     </p>
 
     <p style="font-size:13px;color:#777">
@@ -158,7 +172,7 @@ async function sendPasswordResetEmail({
     </p>
 
     <p style="font-size:13px;color:#777">
-      If you did not request this reset, you can safely ignore this email.
+      If you did not request a password reset, you can safely ignore this email. Your password will remain unchanged.
     </p>
   </div>
 </body>
@@ -172,13 +186,9 @@ Hi ${username},
 Reset your password using this link:
 ${resetUrl}
 
-Or enter this 6-digit reset code:
-${resetCode}
+This password reset link expires in 10 minutes and can only be used once.
 
-The code and reset link expire in 10 minutes.
-You only need to use one method.
-
-If you did not request this reset, you can ignore this email.
+If you did not request a password reset, you can safely ignore this email. Your password will remain unchanged.
 `;
 
   return sendEmail({

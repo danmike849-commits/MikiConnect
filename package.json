@@ -38,6 +38,7 @@
     "jwt-simple": "^0.5.6",
     "mongoose": "^9.9.3",
     "multer": "^2.4.0",
+    "nodemailer": "^10.0.10",
     "resend": "^6.28.1",
     "socket.io": "^4.8.3"
   }

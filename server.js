@@ -2636,6 +2636,7 @@ app.post('/api/auth/resend-verification', async (req, res) => {
 --------------------------------------------------------- */
 
 app.post('/api/auth/forgot-password', async (req, res) => {
+  console.log('[RECOVERY DEBUG] Request received.');
   const genericResponse = {
     success: true,
     message: 'If an account with that email exists, password reset instructions have been sent.'
@@ -2655,42 +2656,34 @@ app.post('/api/auth/forgot-password', async (req, res) => {
     }
 
     const user = await User.findOne({ email })
-      .select('+passwordResetTokenHash +passwordResetTokenExpiresAt +passwordResetCodeHash +passwordResetCodeExpiresAt');
+      .select('+passwordResetTokenHash +passwordResetTokenExpiresAt');
 
     if (!user) {
+      console.log('[RECOVERY DEBUG] Account lookup did not find a matching account.');
       return res.json(genericResponse);
     }
 
+    console.log('[RECOVERY DEBUG] Account found. Preparing recovery email.');
     const resetToken = randomToken();
-    const resetCode = randomCode();
 
     user.passwordResetTokenHash = hashSecret(resetToken);
     user.passwordResetTokenExpiresAt = new Date(Date.now() + RESET_TOKEN_TTL_MS);
-    user.passwordResetCodeHash = hashSecret(resetCode);
-    user.passwordResetCodeExpiresAt = new Date(Date.now() + CODE_TTL_MS);
+    user.passwordResetCodeHash = undefined;
+    user.passwordResetCodeExpiresAt = undefined;
     user.passwordResetCodeAttempts = 0;
 
     await user.save();
-
-    if (PASSWORD_RESET_MODE === 'screen') {
-      return res.json({
-        success: true,
-        mode: 'screen',
-        resetCode,
-        message: 'Your password reset code is ready. Enter it below.'
-      });
-    }
 
     try {
       await sendPasswordResetEmail({
         email,
         username: user.username,
         resetToken,
-        resetCode,
         appUrl: APP_URL
       });
+      console.log('[RECOVERY DEBUG] Email provider accepted the send request.');
     } catch (mailError) {
-      console.error('Password reset email failed:', mailError.message);
+      console.error('[RECOVERY DEBUG] Email sending failed:', mailError.message);
 
       user.passwordResetTokenHash = undefined;
       user.passwordResetTokenExpiresAt = undefined;
@@ -3472,14 +3465,13 @@ app.get('/api/chat/conversations', authenticate, async (req, res) => {
       .filter(Boolean);
 
     const mutualSparkUsers = await User.find({
-      _id: {
-        $ne: req.user._id,
-        $in: req.user.sparkedUsers || [],
-        $nin: req.user.blockedUsers || []
-      },
+      _id: { $ne: req.user._id, $nin: req.user.blockedUsers || [] },
       isBanned: { $ne: true },
       blockedUsers: { $ne: req.user._id },
-      sparkedUsers: req.user._id
+      $or: [
+        { _id: { $in: req.user.sparkedUsers || [] }, sparkedUsers: req.user._id },
+        { _id: { $in: req.user.superSparkedUsers || [] }, superSparkedUsers: req.user._id }
+      ]
     })
       .select('username avatar photos isBanned')
       .limit(100)
@@ -3535,14 +3527,13 @@ app.get('/api/chat/mutual-sparks', authenticate, async (req, res) => {
     const currentUserId = req.user._id;
 
     const users = await User.find({
-      _id: {
-        $ne: currentUserId,
-        $in: req.user.sparkedUsers || [],
-        $nin: req.user.blockedUsers || []
-      },
+      _id: { $ne: currentUserId, $nin: req.user.blockedUsers || [] },
       isBanned: { $ne: true },
       blockedUsers: { $ne: currentUserId },
-      sparkedUsers: currentUserId
+      $or: [
+        { _id: { $in: req.user.sparkedUsers || [] }, sparkedUsers: currentUserId },
+        { _id: { $in: req.user.superSparkedUsers || [] }, superSparkedUsers: currentUserId }
+      ]
     })
       .select('username avatar photos age location bio')
       .limit(100)
@@ -3608,11 +3599,10 @@ app.post('/api/chat/conversation/:userId', authenticate, async (req, res) => {
     const otherUserSuperSparked = (otherUser.superSparkedUsers || [])
       .some(id => String(id) === currentUserId);
 
-    if (
-      (!currentUserSparked || !otherUserSparked) &&
-      !currentUserSuperSparked &&
-      !otherUserSuperSparked
-    ) {
+    const mutualSpark = currentUserSparked && otherUserSparked;
+      const mutualSuperSpark = currentUserSuperSparked && otherUserSuperSparked;
+
+      if (!mutualSpark && !mutualSuperSpark) {
       return res.status(403).json({
         error: 'You can only chat after a mutual Spark or Super Spark.'
       });
@@ -4858,28 +4848,22 @@ app.post('/api/super-spark/:userId', authenticate, async (req, res) => {
       return res.status(404).json({ error: 'User not found.' });
     }
 
-    const alreadySparked = (req.user.sparkedUsers || [])
-      .some(id => String(id) === targetUserId);
-
-    if (!alreadySparked) {
-      req.user.sparkedUsers.push(targetUser._id);
-      req.user.passedUsers = (req.user.passedUsers || [])
-        .filter(id => String(id) !== targetUserId);
-      await req.user.save();
-    }
     req.user.superSparkedUsers = req.user.superSparkedUsers || [];
     const alreadySuperSparked = req.user.superSparkedUsers
       .some(id => String(id) === targetUserId);
 
     if (!alreadySuperSparked) {
       req.user.superSparkedUsers.push(targetUser._id);
-      await req.user.save();
+    req.user.passedUsers = (req.user.passedUsers || [])
+      .filter(id => String(id) !== targetUserId);
+    await req.user.save();
     }
 
-    const reciprocalSpark = (targetUser.sparkedUsers || [])
-      .some(id => String(id) === currentUserId);
+    const reciprocalSuperSpark = (targetUser.superSparkedUsers || [])
+    .some(id => String(id) === currentUserId);
 
-    const notification = await Notification.findOneAndUpdate(
+    if (!alreadySuperSparked) {
+const notification = await Notification.findOneAndUpdate(
       {
         userId: targetUser._id,
         actorId: req.user._id,
@@ -4887,7 +4871,7 @@ app.post('/api/super-spark/:userId', authenticate, async (req, res) => {
       },
       {
         $set: {
-          message: `💙 ${req.user.username} sent you a Super Spark!`,
+          message: `${req.user.username} likes you.`,
           read: false
         },
         $setOnInsert: {
@@ -4907,13 +4891,14 @@ app.post('/api/super-spark/:userId', authenticate, async (req, res) => {
       read: notification.read,
       createdAt: notification.createdAt
     });
+      }
 
     res.set('Cache-Control', 'no-store');
     return res.json({
       success: true,
-      mutual: reciprocalSpark,
-      message: reciprocalSpark
-        ? '💙 It’s a mutual Super Spark!'
+      mutual: reciprocalSuperSpark,
+      message: reciprocalSuperSpark
+        ? "💙 It's a mutual friend!"
         : '💙 Super Spark sent!'
     });
   } catch (err) {
@@ -4926,11 +4911,114 @@ app.post('/api/super-spark/:userId', authenticate, async (req, res) => {
    NOTIFICATIONS
 --------------------------------------------------------- */
 
+
+// Separate notification inbox endpoints: Green Heart and Blue Star.
+async function sendTypedNotifications(req, res, type) {
+  try {
+    const items = await Notification.find({
+      userId: req.user._id,
+      type
+    })
+      .sort({ createdAt: -1 })
+      .limit(20)
+      .populate('actorId', 'username avatar')
+      .lean();
+
+    res.set('Cache-Control', 'no-store');
+    res.json({
+      success: true,
+      notifications: items.map(item => ({
+        id: String(item._id),
+        type: item.type,
+        actorId: String(item.actorId?._id || item.actorId),
+        actorUsername: item.actorId?.username || '',
+        actorAvatar: item.actorId?.avatar || '',
+        message: item.message,
+        read: !!item.read,
+        createdAt: item.createdAt
+      })),
+      unreadCount: items.filter(item => !item.read).length
+    });
+  } catch (err) {
+    console.error('Typed notification list error:', err);
+    res.status(500).json({ error: 'Unable to load notifications.' });
+  }
+}
+
+app.get('/api/notifications/green-heart', authenticate, (req, res) =>
+  sendTypedNotifications(req, res, 'spark')
+);
+
+app.get('/api/notifications/blue-star', authenticate, (req, res) =>
+  sendTypedNotifications(req, res, 'super_spark')
+);
+
+function addTypedNotificationActions(basePath, type) {
+  app.delete(`${basePath}/:notificationId`, authenticate, async (req, res) => {
+    try {
+      if (!mongoose.Types.ObjectId.isValid(req.params.notificationId)) {
+        return res.status(400).json({ error: 'Invalid notification.' });
+      }
+      const item = await Notification.findOneAndDelete({
+        _id: req.params.notificationId,
+        userId: req.user._id,
+        type
+      });
+      if (!item) return res.status(404).json({ error: 'Notification not found.' });
+      res.set('Cache-Control', 'no-store');
+      res.json({ success: true });
+    } catch (err) {
+      console.error('Typed notification delete error:', err);
+      res.status(500).json({ error: 'Unable to clear notification.' });
+    }
+  });
+
+  app.post(`${basePath}/:notificationId/read`, authenticate, async (req, res) => {
+    try {
+      if (!mongoose.Types.ObjectId.isValid(req.params.notificationId)) {
+        return res.status(400).json({ error: 'Invalid notification.' });
+      }
+      const item = await Notification.findOneAndUpdate(
+        {
+          _id: req.params.notificationId,
+          userId: req.user._id,
+          type
+        },
+        { $set: { read: true } },
+        { new: true }
+      );
+      if (!item) return res.status(404).json({ error: 'Notification not found.' });
+      res.set('Cache-Control', 'no-store');
+      res.json({ success: true, notification: { id: String(item._id), read: true } });
+    } catch (err) {
+      console.error('Typed notification read error:', err);
+      res.status(500).json({ error: 'Unable to update notification.' });
+    }
+  });
+
+  app.post(`${basePath}/read-all`, authenticate, async (req, res) => {
+    try {
+      await Notification.updateMany(
+        { userId: req.user._id, type, read: false },
+        { $set: { read: true } }
+      );
+      res.set('Cache-Control', 'no-store');
+      res.json({ success: true });
+    } catch (err) {
+      console.error('Typed notification read-all error:', err);
+      res.status(500).json({ error: 'Unable to update notifications.' });
+    }
+  });
+}
+
+addTypedNotificationActions('/api/notifications/green-heart', 'spark');
+addTypedNotificationActions('/api/notifications/blue-star', 'super_spark');
+
 app.get('/api/notifications', authenticate, async (req, res) => {
   try {
     const notifications = await Notification.find({
       userId: req.user._id,
-      type: 'super_spark'
+      type: { $in: ['spark', 'super_spark'] }
     })
       .sort({ createdAt: -1 })
       .limit(20)
