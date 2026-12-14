@@ -8407,7 +8407,9 @@ privateVoiceButton?.addEventListener(
             }
 
             if (!res.ok) {
-                throw new Error(data.error || data.message || text || 'Request failed');
+                const error = new Error(data.error || data.message || text || 'Request failed');
+                error.status = res.status;
+                throw error;
             }
 
             return data;
@@ -8502,16 +8504,37 @@ privateVoiceButton?.addEventListener(
             initSocket();
         }
 
+        let sessionCheckInProgress = false;
+
         async function checkSession() {
+            if (sessionCheckInProgress) return;
+            sessionCheckInProgress = true;
+
             try {
                 const data = await api('/api/me');
                 me = data.user || data;
+                const authError = document.getElementById('authError');
+                if (authError) authError.textContent = '';
                 await loadNotifications();
                 showApp();
-            } catch {
-                showAuth();
+            } catch (error) {
+                if (error.status === 401 || error.status === 403) {
+                    me = null;
+                    showAuth();
+                } else if (!me) {
+                    showAuth();
+                    const authError = document.getElementById('authError');
+                    if (authError) {
+                        authError.style.color = '#ffd27d';
+                        authError.textContent = 'Unable to connect. Your saved login has not been cleared. Check your internet connection; MikiConnect will retry automatically.';
+                    }
+                }
+            } finally {
+                sessionCheckInProgress = false;
             }
         }
+
+        window.addEventListener('online', checkSession);
 
         async function handleLogin() {
             const username = document.getElementById('loginUsername').value.trim();
