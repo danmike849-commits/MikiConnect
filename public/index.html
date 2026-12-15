@@ -8608,7 +8608,7 @@ privateVoiceButton?.addEventListener(
                     me = null;
                     isOfflineMode = false;
                     showAuth();
-                } else {
+                } else if (!navigator.onLine) {
                     const cachedProfile = loadOfflineProfile();
                     if (cachedProfile) {
                         me = cachedProfile;
