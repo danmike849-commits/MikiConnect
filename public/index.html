@@ -2894,14 +2894,12 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
     padding:2px 5px; border-radius:999px; background:#ff2a5f; color:#fff;
     font-size:11px; display:flex; align-items:center; justify-content:center;
 }
+@keyframes mikiStartupSpin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
-    <div id="session-loading" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#070a14;color:#eef2ff;font-family:Inter,system-ui,sans-serif;text-align:center;">
-        <div>
-            <h1 style="color:#ff2a5f;font-size:1.8rem;margin-bottom:8px;">MikiConnect</h1>
-            <p style="color:#8b9bb4;">Restoring your session...</p>
-        </div>
+    <div id="session-loading" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#070a14;">
+        <div aria-label="Loading" role="status" style="width:42px;height:42px;border:4px solid rgba(255,255,255,.12);border-top-color:#ff2a5f;border-right-color:#258cff;border-radius:50%;animation:mikiStartupSpin .8s linear infinite;"></div>
     </div>
     <div id="chatAlertToast" class="chat-alert-toast hidden" role="status" aria-live="polite"></div>
 
@@ -5037,7 +5035,7 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
                         </div>
 
                         <div style="padding:18px;">
-                            <h3 id="sparkName" style="margin:0 0 6px;">Finding someone...</h3>
+                            <h3 id="sparkName" style="margin:0 0 6px;"></h3>
                             <p id="sparkMeta" class="muted" style="margin:0 0 10px;"></p>
                             <p id="sparkBio" style="margin:0;"></p>
 
@@ -5425,16 +5423,7 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             try {
                 const data = await api("/api/spark/discover");
 
-                const sparkDebug = document.getElementById("sparkFeedback");
-                if (sparkDebug) {
-                    sparkDebug.textContent = "Spark API: success=" + Boolean(data.success) +
-                        ", profiles=" + (Array.isArray(data.profiles) ? data.profiles.length : "missing");
-                }
-                console.log("SPARK DIAGNOSTIC:", {
-                    success: data.success,
-                    profilesIsArray: Array.isArray(data.profiles),
-                    profileCount: Array.isArray(data.profiles) ? data.profiles.length : "missing"
-                });
+
 
                 sparkProfiles = Array.isArray(data.profiles) ? data.profiles : [];
                 sparkIndex = 0;
@@ -8526,8 +8515,8 @@ privateVoiceButton?.addEventListener(
                 me = data.user || data;
                 const authError = document.getElementById('authError');
                 if (authError) authError.textContent = '';
-                await loadNotifications();
                 showApp();
+                loadNotifications();
             } catch (error) {
                 if (error.status === 401 || error.status === 403) {
                     me = null;
@@ -8579,15 +8568,15 @@ privateVoiceButton?.addEventListener(
                 const sessionData = await api('/api/me');
                 me = sessionData.user || sessionData;
 
-                // Refresh account-specific discovery data after every login.
+                // Open the dashboard before loading secondary data.
                 sparkProfiles = [];
                 sparkIndex = 0;
-                await loadSparkProfiles();
-                await loadMutualSparks();
-                await loadChatConversations();
-                await loadNotifications();
-
                 showApp();
+
+                // Load account-specific data quietly in the background.
+                loadMutualSparks();
+                loadChatConversations();
+                loadNotifications();
 
       // New/incomplete accounts go directly to Profile setup.
       const profileComplete = Boolean(
