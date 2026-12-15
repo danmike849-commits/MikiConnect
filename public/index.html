@@ -4432,6 +4432,10 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
              style="max-width:1050px;margin:12px auto 0;padding:10px 14px;border-radius:10px;background:#252b38;color:#ffd27d;text-align:center;font-size:0.9rem;">
             You're offline. Connect to the internet.
         </div>
+        <div id="backOnlineNotice" class="hidden" role="status" aria-live="polite"
+             style="max-width:1050px;margin:8px auto 0;padding:10px 14px;border-radius:10px;background:#173b2b;color:#a7f3c5;text-align:center;font-size:0.9rem;">
+            Back online
+        </div>
 
         <div id="greenHeartNotificationsPanel" class="card hidden notification-panel" style="max-width:1050px; margin:16px auto 0; position:relative;">
             <div class="row between">
@@ -8468,9 +8472,21 @@ privateVoiceButton?.addEventListener(
             } catch {}
         }
 
+        let backOnlineTimer = null;
+
         function updateOfflineNotice() {
             const notice = document.getElementById('offlineNotice');
             if (notice) notice.classList.toggle('hidden', !isOfflineMode);
+        }
+
+        function showBackOnlineNotice() {
+            const notice = document.getElementById('backOnlineNotice');
+            if (!notice) return;
+            clearTimeout(backOnlineTimer);
+            notice.classList.remove('hidden');
+            backOnlineTimer = setTimeout(() => {
+                notice.classList.add('hidden');
+            }, 2000);
         }
 
         function showAuth() {
@@ -8608,11 +8624,11 @@ privateVoiceButton?.addEventListener(
                     me = null;
                     isOfflineMode = false;
                     showAuth();
-                } else if (!navigator.onLine) {
+                } else {
                     const cachedProfile = loadOfflineProfile();
                     if (cachedProfile) {
                         me = cachedProfile;
-                        isOfflineMode = true;
+                        isOfflineMode = !navigator.onLine;
                         showApp();
                     } else if (!me) {
                         showAuth();
@@ -8631,9 +8647,12 @@ privateVoiceButton?.addEventListener(
         window.addEventListener('online', () => {
             isOfflineMode = false;
             updateOfflineNotice();
+            showBackOnlineNotice();
             checkSession();
         });
         window.addEventListener('offline', () => {
+            clearTimeout(backOnlineTimer);
+            document.getElementById('backOnlineNotice')?.classList.add('hidden');
             if (me) {
                 isOfflineMode = true;
                 updateOfflineNotice();
