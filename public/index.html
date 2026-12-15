@@ -8628,7 +8628,11 @@ privateVoiceButton?.addEventListener(
             }
         }
 
-        window.addEventListener('online', checkSession);
+        window.addEventListener('online', () => {
+            isOfflineMode = false;
+            updateOfflineNotice();
+            checkSession();
+        });
         window.addEventListener('offline', () => {
             if (me) {
                 isOfflineMode = true;
