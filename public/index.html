@@ -4437,6 +4437,10 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             Back online
         </div>
 
+        <div id="connectivityDiagnostic" role="status" style="position:fixed;bottom:8px;left:8px;right:8px;z-index:99999;padding:9px 12px;background:#172033;color:#fff;border:1px solid #64748b;border-radius:9px;font-size:12px;text-align:left;">
+            Connectivity diagnostic: starting...
+        </div>
+
         <div id="greenHeartNotificationsPanel" class="card hidden notification-panel" style="max-width:1050px; margin:16px auto 0; position:relative;">
             <div class="row between">
                 <h3 style="margin:0;">💚 Green Heart Notifications</h3>
@@ -8644,13 +8648,32 @@ privateVoiceButton?.addEventListener(
             }
         }
 
+        let connectivityLastEvent = 'Page loaded';
+
+        function updateConnectivityDiagnostic() {
+            const panel = document.getElementById('connectivityDiagnostic');
+            if (!panel) return;
+            panel.textContent =
+                'Diagnostic | navigator.onLine: ' + navigator.onLine +
+                ' | isOfflineMode: ' + isOfflineMode +
+                ' | profile loaded: ' + Boolean(me) +
+                ' | last event: ' + connectivityLastEvent;
+        }
+
+        updateConnectivityDiagnostic();
+
         window.addEventListener('online', () => {
+            connectivityLastEvent = 'ONLINE event received';
+            updateConnectivityDiagnostic();
             isOfflineMode = false;
             updateOfflineNotice();
             showBackOnlineNotice();
-            checkSession();
+            checkSession().finally(updateConnectivityDiagnostic);
         });
+
         window.addEventListener('offline', () => {
+            connectivityLastEvent = 'OFFLINE event received';
+            updateConnectivityDiagnostic();
             clearTimeout(backOnlineTimer);
             document.getElementById('backOnlineNotice')?.classList.add('hidden');
             if (me) {
@@ -8662,6 +8685,7 @@ privateVoiceButton?.addEventListener(
                     socket = null;
                 }
             }
+            updateConnectivityDiagnostic();
         });
 
         async function handleLogin() {
