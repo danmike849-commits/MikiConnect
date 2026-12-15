@@ -1,4 +1,4 @@
-const CACHE = 'mikiconnect-v6';
+const CACHE = 'mikiconnect-v7';
 const APP_SHELL = '/';
 
 self.addEventListener('install', event => {
