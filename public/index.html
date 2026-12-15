@@ -4428,6 +4428,11 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             </div>
         </header>
 
+        <div id="offlineNotice" class="hidden" role="status" aria-live="polite"
+             style="max-width:1050px;margin:12px auto 0;padding:10px 14px;border-radius:10px;background:#252b38;color:#ffd27d;text-align:center;font-size:0.9rem;">
+            You're offline. Connect to the internet.
+        </div>
+
         <div id="greenHeartNotificationsPanel" class="card hidden notification-panel" style="max-width:1050px; margin:16px auto 0; position:relative;">
             <div class="row between">
                 <h3 style="margin:0;">💚 Green Heart Notifications</h3>
@@ -8414,6 +8419,60 @@ privateVoiceButton?.addEventListener(
             return data;
         }
 
+        let isOfflineMode = false;
+        const OFFLINE_PROFILE_KEY = 'mikiconnect_offline_profile_v1';
+
+        function saveOfflineProfile(user) {
+            if (!user || !user.username) return;
+            const profile = {
+                username: String(user.username).slice(0, 80),
+                bio: String(user.bio || '').slice(0, 300),
+                age: user.age || '',
+                gender: String(user.gender || '').slice(0, 40),
+                interestedIn: String(user.interestedIn || '').slice(0, 40),
+                location: String(user.location || '').slice(0, 120)
+            };
+            if (typeof user.avatar === 'string' &&
+                user.avatar.length <= 200000 &&
+                (/^https?:\/\//i.test(user.avatar) || user.avatar.startsWith('/'))) {
+                profile.avatar = user.avatar;
+            }
+            try {
+                localStorage.setItem(OFFLINE_PROFILE_KEY, JSON.stringify(profile));
+            } catch (error) {
+                console.warn('Offline profile could not be saved:', error);
+            }
+        }
+
+        function loadOfflineProfile() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(OFFLINE_PROFILE_KEY) || 'null');
+                if (!saved || typeof saved.username !== 'string' || !saved.username) return null;
+                return {
+                    username: saved.username,
+                    bio: saved.bio || '',
+                    age: saved.age || '',
+                    gender: saved.gender || '',
+                    interestedIn: saved.interestedIn || '',
+                    location: saved.location || '',
+                    avatar: saved.avatar || ''
+                };
+            } catch {
+                return null;
+            }
+        }
+
+        function clearOfflineProfile() {
+            try {
+                localStorage.removeItem(OFFLINE_PROFILE_KEY);
+            } catch {}
+        }
+
+        function updateOfflineNotice() {
+            const notice = document.getElementById('offlineNotice');
+            if (notice) notice.classList.toggle('hidden', !isOfflineMode);
+        }
+
         function showAuth() {
             document.getElementById('session-loading')?.remove();
             document.getElementById('app-screen').classList.add('hidden');
@@ -8451,8 +8510,10 @@ privateVoiceButton?.addEventListener(
 
             ensurePulseRootHistory();
 
-            // Automatically load Spark profiles when the dashboard opens.
-            if (me) {
+            updateOfflineNotice();
+
+            // Live profile loading is unavailable while offline.
+            if (me && !isOfflineMode && navigator.onLine) {
                 loadSparkProfiles().catch(error => {
                     console.error("Spark startup load failed:", error);
                 });
@@ -8465,7 +8526,7 @@ privateVoiceButton?.addEventListener(
 
                 const adminTabBtn = document.getElementById('admin-tab-btn');
                 if (adminTabBtn) {
-                    adminTabBtn.classList.toggle('hidden', me.role !== 'admin');
+                    adminTabBtn.classList.toggle('hidden', isOfflineMode || me.role !== 'admin');
                 }
 
                 const bio = document.getElementById('profileBio');
@@ -8502,7 +8563,12 @@ privateVoiceButton?.addEventListener(
                 }
             }
 
-            initSocket();
+            if (!isOfflineMode && navigator.onLine) {
+                initSocket();
+            } else if (socket) {
+                socket.disconnect();
+                socket = null;
+            }
         }
 
         let sessionCheckInProgress = false;
@@ -8512,22 +8578,49 @@ privateVoiceButton?.addEventListener(
             sessionCheckInProgress = true;
 
             try {
+                if (!navigator.onLine) {
+                    const cachedProfile = loadOfflineProfile();
+                    if (cachedProfile) {
+                        me = cachedProfile;
+                        isOfflineMode = true;
+                        showApp();
+                    } else {
+                        me = null;
+                        isOfflineMode = false;
+                        showAuth();
+                    }
+                    return;
+                }
+
                 const data = await api('/api/me');
                 me = data.user || data;
+                isOfflineMode = false;
+                saveOfflineProfile(me);
+                updateOfflineNotice();
+
                 const authError = document.getElementById('authError');
                 if (authError) authError.textContent = '';
                 showApp();
                 loadNotifications();
             } catch (error) {
                 if (error.status === 401 || error.status === 403) {
+                    clearOfflineProfile();
                     me = null;
+                    isOfflineMode = false;
                     showAuth();
-                } else if (!me) {
-                    showAuth();
-                    const authError = document.getElementById('authError');
-                    if (authError) {
-                        authError.style.color = '#ffd27d';
-                        authError.textContent = 'Unable to connect. Your saved login has not been cleared. Check your internet connection; MikiConnect will retry automatically.';
+                } else {
+                    const cachedProfile = loadOfflineProfile();
+                    if (cachedProfile) {
+                        me = cachedProfile;
+                        isOfflineMode = true;
+                        showApp();
+                    } else if (!me) {
+                        showAuth();
+                        const authError = document.getElementById('authError');
+                        if (authError) {
+                            authError.style.color = '#ffd27d';
+                            authError.textContent = 'Unable to connect. Please check your internet connection.';
+                        }
                     }
                 }
             } finally {
@@ -8536,6 +8629,17 @@ privateVoiceButton?.addEventListener(
         }
 
         window.addEventListener('online', checkSession);
+        window.addEventListener('offline', () => {
+            if (me) {
+                isOfflineMode = true;
+                updateOfflineNotice();
+                document.getElementById('admin-tab-btn')?.classList.add('hidden');
+                if (socket) {
+                    socket.disconnect();
+                    socket = null;
+                }
+            }
+        });
 
         async function handleLogin() {
             const username = document.getElementById('loginUsername').value.trim();
@@ -8568,6 +8672,9 @@ privateVoiceButton?.addEventListener(
                 // The login response may not include bio/avatar.
                 const sessionData = await api('/api/me');
                 me = sessionData.user || sessionData;
+                isOfflineMode = false;
+                saveOfflineProfile(me);
+                updateOfflineNotice();
 
                 // Open the dashboard before loading secondary data.
                 sparkProfiles = [];
@@ -8636,6 +8743,9 @@ privateVoiceButton?.addEventListener(
             } catch {}
 
             me = null;
+            clearOfflineProfile();
+            isOfflineMode = false;
+            updateOfflineNotice();
 
             // Clear the previous account's profile avatar from the screen.
             const avatarPreview = document.getElementById('profileAvatarPreview');
@@ -8702,6 +8812,9 @@ privateVoiceButton?.addEventListener(
                 closeDeleteAccountModal();
 
                 me = null;
+                clearOfflineProfile();
+                isOfflineMode = false;
+                updateOfflineNotice();
                 sparkProfiles = [];
                 sparkIndex = 0;
                 greenHeartNotifications = [];
