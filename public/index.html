@@ -8689,6 +8689,64 @@ privateVoiceButton?.addEventListener(
             updateConnectivityDiagnostic();
         });
 
+        let serverReachable = null;
+        let healthCheckRunning = false;
+
+        async function checkServerConnectivity() {
+            if (healthCheckRunning) return;
+            healthCheckRunning = true;
+
+            let reachable = false;
+            try {
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 4000);
+                try {
+                    const response = await fetch('/health', {
+                        method: 'GET',
+                        cache: 'no-store',
+                        credentials: 'same-origin',
+                        signal: controller.signal
+                    });
+                    reachable = response.ok;
+                } finally {
+                    clearTimeout(timeout);
+                }
+            } catch {
+                reachable = false;
+            } finally {
+                healthCheckRunning = false;
+            }
+
+            if (reachable === serverReachable) return;
+
+            serverReachable = reachable;
+            connectivityLastEvent = reachable
+                ? 'SERVER CONNECTION RESTORED'
+                : 'SERVER CONNECTION LOST';
+
+            if (!reachable && me) {
+                isOfflineMode = true;
+                updateOfflineNotice();
+                clearTimeout(backOnlineTimer);
+                document.getElementById('backOnlineNotice')?.classList.add('hidden');
+                document.getElementById('admin-tab-btn')?.classList.add('hidden');
+                if (socket) {
+                    socket.disconnect();
+                    socket = null;
+                }
+            } else if (reachable && me && isOfflineMode) {
+                isOfflineMode = false;
+                updateOfflineNotice();
+                showBackOnlineNotice();
+                checkSession();
+            }
+
+            updateConnectivityDiagnostic();
+        }
+
+        setInterval(checkServerConnectivity, 5000);
+        checkServerConnectivity();
+
         async function handleLogin() {
             const username = document.getElementById('loginUsername').value.trim();
             const password = document.getElementById('loginPassword').value;
