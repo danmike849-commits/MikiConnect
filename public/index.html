@@ -8531,6 +8531,7 @@ privateVoiceButton?.addEventListener(
             ensurePulseRootHistory();
 
             updateOfflineNotice();
+            updateConnectivityDiagnostic();
 
             // Live profile loading is unavailable while offline.
             if (me && !isOfflineMode && navigator.onLine) {
