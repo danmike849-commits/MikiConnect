@@ -142,7 +142,7 @@ io.use(async (socket, next) => {
     const token = cookies[COOKIE_NAME];
 
     if (!token) {
-      return next(new Error('Authentication required'));
+      return next(new Error("You're offline. Connect to the internet."));
     }
 
     const decoded = jwt.decode(token, JWT_SECRET);
@@ -1233,6 +1233,30 @@ imageUrl: {
   editedAt: {
     type: Date,
     default: null
+  },
+
+  deletedFor: {
+    type: [{
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User'
+    }],
+    default: []
+  },
+
+  deletedForEveryone: {
+    type: Boolean,
+    default: false
+  },
+
+  deletedAt: {
+    type: Date,
+    default: null
+  },
+
+  deletedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    default: null
   }
 });
 
@@ -1298,7 +1322,7 @@ async function authenticate(req, res, next) {
   const token = cookies[COOKIE_NAME];
 
   if (!token) {
-    return res.status(401).json({ error: 'Authentication required' });
+    return res.status(401).json({ error: "You're offline. Connect to the internet." });
   }
 
   try {
@@ -2295,7 +2319,8 @@ app.post('/api/auth/register', async (req, res) => {
 
 app.post('/api/auth/login', async (req, res) => {
   try {
-    if (!rateLimit(clientKey(req, 'login'), 12, 10 * 60 * 1000)) {
+    const localLoginLimitDisabled = process.env.LOCAL_LOGIN_LIMIT_DISABLED === 'true' && process.env.RENDER !== 'true';
+    if (!localLoginLimitDisabled && !rateLimit(clientKey(req, 'login'), 12, 10 * 60 * 1000)) {
       return res.status(429).json({
         error: 'Too many login attempts. Please try again later.'
       });
@@ -3754,14 +3779,15 @@ app.get('/api/chat/:conversationId/messages', authenticate, async (req, res) => 
     }
 
     const messages = await Message.find({
-      conversationId: conversation._id
+      conversationId: conversation._id,
+      deletedFor: { $ne: req.user._id }
     })
       .sort({ createdAt: 1 })
       .limit(100)
       .populate('senderId', 'username')
       .populate({
         path: 'replyToMessageId',
-        select: 'senderId type content audioDuration imageUrl videoUrl',
+        select: 'senderId type content audioDuration imageUrl videoUrl deletedFor deletedForEveryone',
         populate: {
           path: 'senderId',
           select: 'username'
@@ -3820,18 +3846,49 @@ app.get('/api/chat/:conversationId/messages', authenticate, async (req, res) => 
               ),
               senderUsername: message.replyToMessageId.senderId?.username || '',
               type: message.replyToMessageId.type || 'text',
-              content: message.replyToMessageId.content || '',
-              audioDuration: message.replyToMessageId.audioDuration ?? null,
-              imageUrl: message.replyToMessageId.imageUrl || '',
-              videoUrl: message.replyToMessageId.videoUrl || ''
+              deletedForEveryone: Boolean(
+                message.replyToMessageId.deletedForEveryone
+              ),
+              deletedForMe: Boolean(
+                (message.replyToMessageId.deletedFor || []).some(
+                  userId => String(userId) === String(req.user._id)
+                )
+              ),
+              content: (
+                message.replyToMessageId.deletedForEveryone ||
+                (message.replyToMessageId.deletedFor || []).some(
+                  userId => String(userId) === String(req.user._id)
+                )
+              ) ? '' : (message.replyToMessageId.content || ''),
+              audioDuration: (
+                message.replyToMessageId.deletedForEveryone ||
+                (message.replyToMessageId.deletedFor || []).some(
+                  userId => String(userId) === String(req.user._id)
+                )
+              ) ? null : (message.replyToMessageId.audioDuration ?? null),
+              imageUrl: (
+                message.replyToMessageId.deletedForEveryone ||
+                (message.replyToMessageId.deletedFor || []).some(
+                  userId => String(userId) === String(req.user._id)
+                )
+              ) ? '' : (message.replyToMessageId.imageUrl || ''),
+              videoUrl: (
+                message.replyToMessageId.deletedForEveryone ||
+                (message.replyToMessageId.deletedFor || []).some(
+                  userId => String(userId) === String(req.user._id)
+                )
+              ) ? '' : (message.replyToMessageId.videoUrl || '')
             }
           : null,
         type: message.type || 'text',
-        content: message.content || '',
-        audioUrl: message.audioUrl || '',
-        audioDuration: message.audioDuration ?? null,
-        imageUrl: message.imageUrl || '',
-        videoUrl: message.videoUrl || '',
+        deletedForEveryone: Boolean(message.deletedForEveryone),
+        deletedAt: message.deletedAt || null,
+        deletedBy: message.deletedBy ? String(message.deletedBy) : null,
+        content: message.deletedForEveryone ? '' : (message.content || ''),
+        audioUrl: message.deletedForEveryone ? '' : (message.audioUrl || ''),
+        audioDuration: message.deletedForEveryone ? null : (message.audioDuration ?? null),
+        imageUrl: message.deletedForEveryone ? '' : (message.imageUrl || ''),
+        videoUrl: message.deletedForEveryone ? '' : (message.videoUrl || ''),
         createdAt: message.createdAt,
         editedAt: message.editedAt || null,
         deliveredAt: message.deliveredAt || null,
@@ -4176,6 +4233,102 @@ app.put('/api/chat/messages/:messageId', authenticate, async (req, res) => {
     return res.status(500).json({
       error: 'Unable to edit message.'
     });
+  }
+});
+
+app.delete('/api/chat/messages/:messageId', authenticate, async (req, res) => {
+  try {
+    const { messageId } = req.params;
+    const deleteFor = req.body?.deleteFor;
+
+    if (!mongoose.Types.ObjectId.isValid(messageId)) {
+      return res.status(400).json({ error: 'Invalid message ID.' });
+    }
+
+    if (!['me', 'everyone'].includes(deleteFor)) {
+      return res.status(400).json({ error: 'Choose Delete for me or Delete for everyone.' });
+    }
+
+    const message = await Message.findById(messageId);
+
+    if (!message) {
+      return res.status(404).json({ error: 'Message not found.' });
+    }
+
+    const conversation = await getAuthorizedConversation(
+      message.conversationId,
+      req.user._id
+    );
+
+    if (!conversation) {
+      return res.status(403).json({ error: 'You cannot access this conversation.' });
+    }
+
+    if (message.deletedForEveryone) {
+      return res.status(409).json({ error: 'This message has already been deleted for everyone.' });
+    }
+
+    if (deleteFor === 'me') {
+      if (!(message.deletedFor || []).some(id => String(id) === String(req.user._id))) {
+        message.deletedFor.addToSet(req.user._id);
+        await message.save();
+      }
+
+      const deletion = {
+        conversationId: String(message.conversationId),
+        messageId: String(message._id),
+        deletedFor: String(req.user._id),
+        deletedForEveryone: false
+      };
+
+      io.to(`user:${String(req.user._id)}`).emit('privateMessageDeleted', deletion);
+
+      return res.status(200).json({
+        success: true,
+        deleteFor: 'me',
+        messageId: String(message._id)
+      });
+    }
+
+    if (String(message.senderId) !== String(req.user._id)) {
+      return res.status(403).json({
+        error: 'Only the sender can delete a message for everyone.'
+      });
+    }
+
+    message.deletedForEveryone = true;
+    message.deletedAt = new Date();
+    message.deletedBy = req.user._id;
+    message.content = '';
+    message.audioUrl = '';
+    message.imageUrl = '';
+    message.videoUrl = '';
+    message.audioDuration = null;
+
+    await message.save();
+
+    const deletion = {
+      conversationId: String(message.conversationId),
+      messageId: String(message._id),
+      deletedForEveryone: true,
+      deletedAt: message.deletedAt,
+      deletedBy: String(req.user._id)
+    };
+
+    io.to(`conversation:${String(message.conversationId)}`).emit(
+      'privateMessageDeleted',
+      deletion
+    );
+
+    return res.status(200).json({
+      success: true,
+      deleteFor: 'everyone',
+      messageId: String(message._id),
+      deletedAt: message.deletedAt
+    });
+  } catch (err) {
+    console.error('Chat message deletion error:', err);
+    return res.status(500).json({ error: 'Unable to delete message.' });
   }
 });
 

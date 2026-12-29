@@ -863,6 +863,26 @@
 }
 
 /* Conversation area */
+/* White selection cancel button */
+#privateChatPanel #privateChatSelectionToolbar > #privateSelectionCancel {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #172033 !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: none !important;
+}
+/* White selection action buttons */
+#privateChatPanel #privateChatSelectionToolbar > .private-selection-action {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #172033 !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: none !important;
+}
+#privateChatPanel #privateChatSelectionToolbar > .private-selection-action svg {
+    stroke: currentColor;
+}
+
 #privateChatPanel #privateChatMessages {
     flex: 1 1 auto !important;
     min-height: 0 !important;
@@ -1481,6 +1501,50 @@ body.theme-chat #chat-tab button:not(.secondary) {
 #privateChatPanel #privateChatActions > button:active {
     transform: scale(.95);
 }
+
+/* PRIVATE MESSAGE SELECTION TOOLBAR — layout only */
+#privateChatPanel #privateChatSelectionToolbar {
+    display: flex;
+    flex: 1 1 0%;
+    min-width: 0;
+    max-width: 100%;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+#privateChatPanel #privateChatSelectionToolbar::-webkit-scrollbar {
+    display: none;
+}
+#privateChatPanel #privateChatSelectionToolbar > #privateSelectionCancel {
+    flex: 0 0 42px;
+    width: 42px !important;
+    min-width: 42px;
+    height: 42px;
+    padding: 0;
+}
+#privateChatPanel #privateChatSelectionToolbar > #privateSelectionCount {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+#privateChatPanel #privateChatSelectionToolbar > .private-selection-action {
+    flex: 0 0 38px;
+    width: 38px !important;
+    min-width: 38px;
+    height: 38px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
 #privateChatPanel #privateChatMessages {
     padding: 16px 12px !important;
     gap: 8px;
@@ -2896,6 +2960,7 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
 }
 @keyframes mikiStartupSpin { to { transform: rotate(360deg); } }
 </style>
+<link rel="stylesheet" href="/chat-whatsapp.css?v=1">
 </head>
 <body>
     <div id="session-loading" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#0b1020;">
@@ -4313,6 +4378,246 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
     }
 }
 
+
+/* WHITE PRIVATE CHAT THREE-DOT MENU */
+#privateChatPanel #privateChatMoreMenu {
+    width: 190px !important;
+    max-width: calc(100vw - 32px) !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e5e5e5 !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.18) !important;
+}
+
+#privateChatPanel #privateChatMoreMenu button {
+    display: block !important;
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 16px !important;
+    box-sizing: border-box !important;
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 0 !important;
+    border-bottom: 1px solid #dedede !important;
+    border-radius: 0 !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    text-align: left !important;
+    box-shadow: none !important;
+}
+
+#privateChatPanel #privateChatMoreMenu button:last-child {
+    border-bottom: 0 !important;
+}
+
+#privateChatMessages .private-message-wrap.private-message-selected {
+    outline: 2px solid #25D366 !important;
+    outline-offset: 2px;
+    border-radius: 12px;
+}
+
+
+/* MIKICONNECT MIDNIGHT NAVY DEEP ROSE THEME */
+#privateChatPanel {
+    background: #101522 !important;
+    border-color: #303443 !important;
+}
+#privateChatHeader {
+    background: #101522 !important;
+    border-color: #303443 !important;
+}
+#privateChatMessages {
+    background: #101522 !important;
+    background-color: #101522 !important;
+}
+#privateChatMessages .private-message.own {
+    background: #963B60 !important;
+    background-image: none !important;
+}
+#privateChatMessages .private-message.other {
+    background: #303443 !important;
+    border-color: #41404B !important;
+}
+#privateChatPanel .private-chat-input-wrap {
+    background: #202635 !important;
+    border-color: #383D4D !important;
+}
+#privateChatPanel #privateChatSend,
+#privateChatPanel #privateChatVoice {
+    background: #963B60 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+#privateChatPanel #privateChatActions > #privateChatVideo,
+#privateChatPanel #privateChatActions > #privateChatCall {
+    background: #963B60 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+/* Keep selection toolbar buttons white */
+#privateChatPanel #privateChatSelectionToolbar > .private-selection-action,
+#privateChatPanel #privateChatSelectionToolbar > #privateSelectionCancel {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #172033 !important;
+}
+
+
+/* MIKICONNECT COMPOSER DEEP ROSE ICON POLISH */
+
+/* Send button: exact Deep Rose Pink */
+#privateChatPanel #privateChatSend {
+    background: #963B60 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* Plus button: larger, bolder white symbol */
+#privateChatPanel #privateChatAttach {
+    color: #ffffff !important;
+    background: transparent !important;
+    border: 0 !important;
+    font-size: 34px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    -webkit-text-stroke: 1px currentColor;
+}
+
+/* Voice button: remove rose background */
+#privateChatPanel #privateChatVoice {
+    background: #202635 !important;
+    background-image: none !important;
+    border: 1px solid #465064 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* Larger, bolder microphone icon */
+#privateChatPanel #privateChatVoice .private-voice-mic svg {
+    width: 30px !important;
+    height: 30px !important;
+}
+
+#privateChatPanel #privateChatVoice .private-voice-mic svg rect,
+#privateChatPanel #privateChatVoice .private-voice-mic svg path {
+    stroke-width: 2.8 !important;
+}
+
+
+/* MIKICONNECT FINAL COMPOSER REFINEMENT */
+#privateChatPanel #privateChatSend {
+    background: #963B60 !important;
+    background-color: #963B60 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+#privateChatPanel #privateChatAttach {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    color: #ffffff !important;
+    background: transparent !important;
+    border: 0 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 29px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    -webkit-text-stroke: 0 !important;
+}
+
+#privateChatPanel #privateChatVoice {
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+#privateChatPanel #privateChatVoice .private-voice-mic {
+    width: 29px !important;
+    height: 29px !important;
+}
+
+#privateChatPanel #privateChatVoice .private-voice-mic svg {
+    width: 29px !important;
+    height: 29px !important;
+}
+
+#privateChatPanel #privateChatVoice .private-voice-mic svg rect,
+#privateChatPanel #privateChatVoice .private-voice-mic svg path {
+    stroke: currentColor !important;
+    stroke-width: 2.5 !important;
+}
+
+
+/* MIKICONNECT TRANSPARENT SELECTION ICONS */
+#privateChatPanel #privateChatSelectionToolbar > .private-selection-action,
+#privateChatPanel #privateChatSelectionToolbar > #privateSelectionCancel {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#privateChatPanel #privateChatSelectionToolbar > .private-selection-action {
+    font-size: 23px !important;
+    font-weight: 700 !important;
+}
+
+#privateChatPanel #privateChatSelectionToolbar > .private-selection-action svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke: #ffffff !important;
+    color: #ffffff !important;
+}
+
+#privateChatPanel #privateChatSelectionToolbar > #privateSelectionCancel {
+    font-size: 27px !important;
+    font-weight: 600 !important;
+}
+
+#privateChatPanel #privateChatSelectionToolbar > #privateSelectionCount {
+    color: #ffffff !important;
+}
+
+
+/* MIKICONNECT REPLY SHARE ICON ENLARGEMENT */
+#privateChatPanel #privateChatSelectionToolbar [data-selection-action="reply"],
+#privateChatPanel #privateChatSelectionToolbar [data-selection-action="share"] {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    color: #ffffff !important;
+}
+
+
+/* MIKICONNECT ONLINE PROFILE RING */
+.chat-presence-dot {
+    display: none !important;
+}
+.chat-avatar:has(.chat-presence-dot.active) {
+    outline: 2px solid #2dd4bf !important;
+    outline-offset: 2px !important;
+}
+
 </style>
 
     <div id="mikiAppDialog" class="miki-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mikiAppDialogTitle">
@@ -4428,13 +4733,11 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             </div>
         </header>
 
-        <div id="offlineNotice" class="hidden" role="status" aria-live="polite"
-             style="max-width:1050px;margin:12px auto 0;padding:10px 14px;border-radius:10px;background:#252b38;color:#ffd27d;text-align:center;font-size:0.9rem;">
+        <div id="offlineNotice" class="hidden" role="status" aria-live="polite">
             You're offline. Connect to the internet.
         </div>
-        <div id="backOnlineNotice" class="hidden" role="status" aria-live="polite"
-             style="max-width:1050px;margin:8px auto 0;padding:10px 14px;border-radius:10px;background:#173b2b;color:#a7f3c5;text-align:center;font-size:0.9rem;">
-            Back online
+        <div id="backOnlineNotice" class="hidden" role="status" aria-live="polite">
+            You're back online.
         </div>
 
         <div id="greenHeartNotificationsPanel" class="card hidden notification-panel" style="max-width:1050px; margin:16px auto 0; position:relative;">
@@ -5119,9 +5422,20 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
                             </button>
                             <button id="privateChatMore" type="button" class="secondary" aria-label="More options" title="More options" style="width:auto;min-width:42px;padding:8px 9px;">⋮</button>
                         </div>
+                    <div id="privateChatSelectionToolbar" class="hidden" style="display:none;align-items:center;gap:6px;flex:1;min-width:0;overflow-x:auto;">
+  <button id="privateSelectionCancel" type="button" aria-label="Cancel selection">×</button>
+  <strong id="privateSelectionCount" style="white-space:nowrap;color:#fff;">1 selected</strong>
+  <button type="button" class="private-selection-action" data-selection-action="view" aria-label="View" title="View">◉</button>
+  <button type="button" class="private-selection-action" data-selection-action="copy" aria-label="Copy" title="Copy">⧉</button>
+  <button type="button" class="private-selection-action" data-selection-action="reply" aria-label="Reply" title="Reply">↩</button>
+  <button type="button" class="private-selection-action" data-selection-action="edit" aria-label="Edit" title="Edit">✎</button>
+  <button type="button" class="private-selection-action" data-selection-action="share" aria-label="Share" title="Share">↗</button>
+  <button type="button" class="private-selection-action" data-selection-action="delete" aria-label="Delete" title="Delete"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+</div>
                     </div>
 
-                    <div id="privateChatMessages" class="chat" style="margin-top:12px;"></div>
+
+<div id="privateChatMessages" class="chat" style="margin-top:12px;"></div>
 
                     <div id="privateReplyPreview" class="private-reply-preview hidden" aria-hidden="true">
                         <div class="private-reply-preview-content">
@@ -5133,7 +5447,7 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
                     </div>
 
                             <div class="row" style="margin-top:10px;align-items:stretch;gap:8px;">
-        <button id="privateChatAttach" type="button" aria-label="Attach photo" title="Attach photo">＋</button>
+        <button id="privateChatAttach" type="button" aria-label="Attach photo" title="Attach photo">+</button>
     <div class="private-chat-input-wrap" style="display:flex;flex:1;min-width:0;gap:0;position:relative;">
         <div id="privateEditPreview" class="private-edit-preview hidden" aria-hidden="true">
             <div class="private-edit-preview-content">
@@ -5861,7 +6175,7 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             if (Number.isNaN(date.getTime())) return '';
             const now = new Date();
             const sameDay = date.toDateString() === now.toDateString();
-            if (sameDay) return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+            if (sameDay) return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true });
             return date.toLocaleDateString([], { day: 'numeric', month: 'short' });
         }
 
@@ -5937,7 +6251,7 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
                     row.appendChild(badge);
                 }
 
-                row.onclick = () => openPrivateChat(participant);
+                row.onclick = () => openPrivateChat(participant, conversation);
                 list.appendChild(row);
             });
         }
@@ -5946,15 +6260,31 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             try {
                 const data = await api('/api/chat/conversations');
                 chatConversationsCache = Array.isArray(data.conversations) ? data.conversations : [];
+
+                if (me && me.id) {
+                    await saveCachedConversations(me.id, chatConversationsCache);
+                }
+
                 updateChatUnreadBadge(chatConversationsCache);
                 renderChatConversationList();
             } catch (err) {
                 const list = document.getElementById('chatConversationList');
-                if (list) list.innerHTML = '<p class="muted" style="padding:16px;">' + (err.message || 'Unable to load chats.') + '</p>';
+                const accountId = me && me.id ? String(me.id) : '';
+
+                if (accountId) {
+                    chatConversationsCache = await loadCachedConversations(accountId);
+                }
+
+                if (chatConversationsCache.length) {
+                    updateChatUnreadBadge(chatConversationsCache);
+                    renderChatConversationList();
+                } else if (list) {
+                    list.textContent = "You're offline. Connect to the internet.";
+                }
             }
         }
         async function markConversationRead(conversationId) {
-            if (!conversationId) return;
+            if (!conversationId || isOfflineMode || !navigator.onLine) return;
             try {
                 await api(`/api/chat/${conversationId}/read`, { method: "POST" });
                 await loadChatConversations();
@@ -6050,7 +6380,7 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             }
         }
 
-        async function openPrivateChat(user) {
+        async function openPrivateChat(user, cachedConversation = null) {
             const panel = document.getElementById("privateChatPanel");
             const title = document.getElementById("privateChatTitle");
             const status = document.getElementById("privateChatStatus");
@@ -6117,6 +6447,7 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
                     avatar.appendChild(img);
                 }
             }
+            clearPrivateMessageSelection();
             messages.innerHTML = "";
 
             document.getElementById("app-screen").classList.add("private-chat-open");
@@ -6127,16 +6458,28 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             enterInnerScreen("chat-tab");
 
             try {
-                const data = await api(
-                    `/api/chat/conversation/${user.id}`,
-                    { method: "POST" }
-                );
+                let conversation;
 
-                if (!data.conversation) {
-                    throw new Error("Unable to open conversation.");
+                if (!navigator.onLine || isOfflineMode) {
+                    conversation = cachedConversation;
+
+                    if (!conversation || !conversation.id) {
+                        throw new Error("You're offline. Connect to the internet.");
+                    }
+                } else {
+                    const data = await api(
+                        `/api/chat/conversation/${user.id}`,
+                        { method: "POST" }
+                    );
+
+                    conversation = data.conversation;
+
+                    if (!conversation) {
+                        throw new Error("Unable to open conversation.");
+                    }
                 }
 
-                const serverParticipant = data.conversation.participant || {};
+                const serverParticipant = conversation.participant || {};
                 const serverImage =
                     serverParticipant.avatar ||
                     (Array.isArray(serverParticipant.photos) && serverParticipant.photos[0]) ||
@@ -6160,9 +6503,9 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
                     }
                 }
 
-                panel.dataset.conversationId = data.conversation.id;
+                panel.dataset.conversationId = conversation.id;
                 panel.dataset.otherUserId = user.id;
-                status.textContent = "✨ Mutual Spark";
+                status.textContent = chatPresence.get(String(user.id)) ? "Online" : "";
 
                 if (socket && socket.connected) {
                     socket.emit(
@@ -6260,26 +6603,26 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             const moreMenu = document.createElement("div");
             moreMenu.id = "privateChatMoreMenu";
             moreMenu.style.cssText =
-                "position:absolute;top:52px;right:0;display:none;min-width:120px;" +
-                "padding:5px;background:rgba(10,24,34,.98);" +
-                "border:1px solid rgba(120,170,190,.35);border-radius:12px;" +
-                "box-shadow: none;z-index:200;";
+                "position:absolute;top:52px;right:0;display:none;width:245px;max-width:calc(100vw - 32px);" +
+                "padding:0;box-sizing:border-box;background:#ffffff;" +
+                "border:1px solid #e5e5e5;border-radius:18px;overflow:hidden;" +
+                "box-shadow:0 10px 28px rgba(0,0,0,.18);z-index:200;";
 
             const blockButton = document.createElement("button");
             blockButton.type = "button";
             blockButton.textContent = "Block";
             blockButton.style.cssText =
-                "display:block;width:100%;height:34px;padding:0 10px;" +
-                "border:0;border-radius:8px;background:transparent;" +
-                "color:#e8f2f4;font-size:13px;text-align:left;cursor:pointer;";
+                "display:block;width:100%;height:62px;padding:0 20px;box-sizing:border-box;" +
+                "border:0;border-bottom:1px solid #dedede;border-radius:0;background:#ffffff;" +
+                "color:#111111;font-size:18px;font-weight:400;text-align:left;cursor:pointer;";
 
             const reportButton = document.createElement("button");
             reportButton.type = "button";
             reportButton.textContent = "Report";
             reportButton.style.cssText =
-                "display:block;width:100%;height:34px;padding:0 10px;" +
-                "border:0;border-radius:8px;background:transparent;" +
-                "color:#e8f2f4;font-size:13px;text-align:left;cursor:pointer;";
+                "display:block;width:100%;height:62px;padding:0 20px;box-sizing:border-box;" +
+                "border:0;border-bottom:1px solid #dedede;border-radius:0;background:#ffffff;" +
+                "color:#111111;font-size:18px;font-weight:400;text-align:left;cursor:pointer;";
 
             blockButton.addEventListener("click", async event => {
                 event.stopPropagation();
@@ -6463,8 +6806,9 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             clearMessagesButton.type = "button";
             clearMessagesButton.textContent = "Clear messages";
             clearMessagesButton.style.cssText =
-                "display:block;width:100%;height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;" +
-                "color:#e8f2f4;font-size:13px;text-align:left;cursor:pointer;";
+                "display:block;width:100%;height:62px;padding:0 20px;box-sizing:border-box;" +
+                "border:0;border-radius:0;background:#ffffff;" +
+                "color:#111111;font-size:18px;font-weight:400;text-align:left;cursor:pointer;";
 
             clearMessagesButton.addEventListener("click", async event => {
                 event.stopPropagation();
@@ -6558,19 +6902,62 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
 
             if (!panel || !messages || !panel.dataset.conversationId) return;
 
+            const accountId = me && me.id ? String(me.id) : null;
+            const conversationId = String(panel.dataset.conversationId);
+
+            if (!accountId) {
+                messages.textContent = "Please sign in to view your messages.";
+                return;
+            }
+
             try {
                 const data = await api(
-                    `/api/chat/${panel.dataset.conversationId}/messages`
+                    `/api/chat/${conversationId}/messages`
                 );
+
+                if (
+                    !panel.isConnected ||
+                    String(me?.id || '') !== accountId ||
+                    String(panel.dataset.conversationId || '') !== conversationId
+                ) return;
+
+                const serverMessages = Array.isArray(data.messages)
+                    ? data.messages : [];
+
+                messages.innerHTML = "";
+                serverMessages.forEach(renderPrivateMessage);
+                messages.scrollTop = messages.scrollHeight;
+
+                await saveCachedPrivateMessages(
+                    accountId,
+                    conversationId,
+                    serverMessages
+                );
+            } catch (err) {
+                if (
+                    !panel.isConnected ||
+                    String(me?.id || '') !== accountId ||
+                    String(panel.dataset.conversationId || '') !== conversationId
+                ) return;
+
+                const cachedMessages = await loadCachedPrivateMessages(
+                    accountId,
+                    conversationId
+                );
+
+                if (
+                    String(me?.id || '') !== accountId ||
+                    String(panel.dataset.conversationId || '') !== conversationId
+                ) return;
 
                 messages.innerHTML = "";
 
-                (data.messages || []).forEach(renderPrivateMessage);
-
-                messages.scrollTop = messages.scrollHeight;
-            } catch (err) {
-                messages.textContent =
-                    err.message || "Unable to load messages.";
+                if (cachedMessages && cachedMessages.length) {
+                    cachedMessages.forEach(renderPrivateMessage);
+                    messages.scrollTop = messages.scrollHeight;
+                } else {
+                    messages.textContent = "You're offline. Connect to the internet.";
+                }
             }
         }
 
@@ -6602,6 +6989,12 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
 
             const content = input.value.trim();
             if (!content) return;
+
+            if (!navigator.onLine || isOfflineMode) {
+                const status = document.getElementById("privateChatStatus");
+                if (status) status.textContent = "You're offline. Connect to the internet.";
+                return;
+            }
 
             const editingMessageId =
                 input.dataset.editingMessageId || null;
@@ -6739,7 +7132,331 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
             }
         }
 
-        function renderPrivateMessage(message) {
+
+        const selectedPrivateMessageIds = new Set();
+
+        function getSelectedPrivateMessages() {
+            const messages = document.getElementById("privateChatMessages");
+            if (!messages) return [];
+            return [...selectedPrivateMessageIds].map(id => {
+                const wrap = [...messages.querySelectorAll("[data-message-id]")]
+                    .find(item => item.dataset.messageId === id);
+                return wrap && wrap.__privateMessageData
+                    ? { id, message: wrap.__privateMessageData, own: !!wrap.__privateMessageOwn, wrap }
+                    : null;
+            }).filter(Boolean);
+        }
+
+        function updatePrivateSelectionUI() {
+            const person = document.getElementById("privateChatPerson");
+            const actions = document.getElementById("privateChatActions");
+            const toolbar = document.getElementById("privateChatSelectionToolbar");
+            const count = document.getElementById("privateSelectionCount");
+            const selected = getSelectedPrivateMessages();
+            const active = selected.length > 0;
+
+            if (person) person.style.display = active ? "none" : "flex";
+            if (actions) actions.style.display = active ? "none" : "flex";
+            if (toolbar) {
+                toolbar.style.display = active ? "flex" : "none";
+                toolbar.classList.toggle("hidden", !active);
+            }
+            if (count) count.textContent = selected.length + " selected";
+
+            const single = selected.length === 1 ? selected[0] : null;
+            const usable = selected.filter(item => !item.message.deletedForEveryone);
+            const setAction = (name, visible) => {
+                const button = toolbar?.querySelector('[data-selection-action="' + name + '"]');
+                if (!button) return;
+                button.style.display = visible ? "" : "none";
+                button.disabled = !visible;
+            };
+
+            setAction("view", !!single && ["image", "video", "voice"].includes(single.message.type) && !single.message.deletedForEveryone);
+            setAction("copy", usable.some(item => item.message.content));
+            setAction("reply", !!single && !single.message.deletedForEveryone);
+            setAction("edit", !!single && single.own && single.message.type === "text" && !single.message.deletedForEveryone);
+            setAction("share", usable.length > 0);
+            setAction("delete", selected.length > 0);
+        }
+
+        function clearPrivateMessageSelection() {
+            selectedPrivateMessageIds.clear();
+            document.querySelectorAll("#privateChatMessages .private-message-selected")
+                .forEach(wrap => wrap.classList.remove("private-message-selected"));
+            updatePrivateSelectionUI();
+        }
+
+        function togglePrivateMessageSelection(wrap) {
+            if (!wrap || !wrap.dataset.messageId || !wrap.__privateMessageData) return;
+            const id = wrap.dataset.messageId;
+            if (selectedPrivateMessageIds.has(id)) {
+                selectedPrivateMessageIds.delete(id);
+                wrap.classList.remove("private-message-selected");
+            } else {
+                selectedPrivateMessageIds.add(id);
+                wrap.classList.add("private-message-selected");
+            }
+            updatePrivateSelectionUI();
+        }
+
+function startPrivateMessageReply(message, own) {
+    const input = document.getElementById("privateChatInput");
+    const preview = document.getElementById("privateReplyPreview");
+    const previewTitle = document.getElementById("privateReplyPreviewTitle");
+    const previewText = document.getElementById("privateReplyPreviewText");
+    const cancelButton = document.getElementById("privateReplyCancel");
+
+    if (!input || !preview || !previewTitle || !previewText || !cancelButton) return;
+
+    delete input.dataset.editingMessageId;
+
+    const editPreview = document.getElementById("privateEditPreview");
+    const editPreviewText = document.getElementById("privateEditPreviewText");
+
+    if (editPreview) {
+        editPreview.classList.add("hidden");
+        editPreview.setAttribute("aria-hidden", "true");
+    }
+    if (editPreviewText) editPreviewText.textContent = "";
+
+    input.dataset.replyToMessageId = message.id || "";
+    previewTitle.textContent = "Replying to " +
+        (own ? "your message" : (message.senderUsername || "Member"));
+
+    previewText.textContent =
+        message.type === "voice" ? "🎤 Voice message" :
+        message.type === "image" ? "📷 Photo" :
+        message.type === "video" ? "🎬 Video" :
+        (message.content || "");
+
+    const previewMedia = document.getElementById("privateReplyPreviewMedia");
+
+    if (previewMedia) {
+        previewMedia.replaceChildren();
+
+        if (message.type === "image" && message.imageUrl) {
+            const photo = document.createElement("img");
+            photo.src = message.imageUrl;
+            photo.alt = "Photo being replied to";
+            photo.style.cssText = "display:block;max-width:88px;max-height:64px;object-fit:cover;border-radius:6px;margin-top:4px;";
+            previewMedia.appendChild(photo);
+        } else if (message.type === "video" && message.videoUrl) {
+            const video = document.createElement("video");
+            video.src = message.videoUrl;
+            video.muted = true;
+            video.playsInline = true;
+            video.preload = "metadata";
+            video.style.cssText = "display:block;width:88px;height:56px;object-fit:cover;border-radius:6px;background:#000;margin-top:4px;pointer-events:none;";
+            previewMedia.appendChild(video);
+        }
+    }
+
+    preview.classList.remove("hidden");
+    preview.setAttribute("aria-hidden", "false");
+
+    cancelButton.onclick = () => {
+        delete input.dataset.replyToMessageId;
+        preview.classList.add("hidden");
+        preview.setAttribute("aria-hidden", "true");
+        previewText.textContent = "";
+        const media = document.getElementById("privateReplyPreviewMedia");
+        if (media) media.replaceChildren();
+        input.focus();
+    };
+
+    clearPrivateMessageSelection();
+    input.focus();
+}
+
+function startPrivateMessageEdit(message) {
+    const input = document.getElementById("privateChatInput");
+    const editPreview = document.getElementById("privateEditPreview");
+    const editPreviewText = document.getElementById("privateEditPreviewText");
+    const editCancel = document.getElementById("privateEditCancel");
+
+    if (!input) return;
+
+    delete input.dataset.replyToMessageId;
+
+    const replyPreview = document.getElementById("privateReplyPreview");
+    const replyPreviewText = document.getElementById("privateReplyPreviewText");
+    const replyPreviewMedia = document.getElementById("privateReplyPreviewMedia");
+
+    if (replyPreview) {
+        replyPreview.classList.add("hidden");
+        replyPreview.setAttribute("aria-hidden", "true");
+    }
+    if (replyPreviewText) replyPreviewText.textContent = "";
+    if (replyPreviewMedia) replyPreviewMedia.replaceChildren();
+
+    input.dataset.editingMessageId = message.id || "";
+    input.value = message.content || "";
+
+    if (editPreview) {
+        editPreview.classList.remove("hidden");
+        editPreview.setAttribute("aria-hidden", "false");
+    }
+    if (editPreviewText) editPreviewText.textContent = message.content || "";
+
+    if (editCancel) {
+        editCancel.onclick = () => {
+            delete input.dataset.editingMessageId;
+            input.value = "";
+            if (editPreview) {
+                editPreview.classList.add("hidden");
+                editPreview.setAttribute("aria-hidden", "true");
+            }
+            if (editPreviewText) editPreviewText.textContent = "";
+            input.focus();
+        };
+    }
+
+    clearPrivateMessageSelection();
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+}
+
+
+async function handlePrivateSelectionAction(action) {
+    const selected = getSelectedPrivateMessages();
+    if (!selected.length) return;
+
+    const usable = selected.filter(item => !item.message.deletedForEveryone);
+
+    if (action === "view") {
+        if (selected.length !== 1) return;
+        const item = selected[0];
+        const message = item.message;
+
+        if (message.type === "image" && message.imageUrl) {
+            openProfileImageViewer(message.imageUrl, "Photo message");
+        } else if (message.type === "video" && message.videoUrl) {
+            openPrivateVideoViewer(message.videoUrl);
+        } else if (message.type === "voice") {
+            item.wrap.querySelector(".private-custom-voice-play")?.click();
+        }
+        clearPrivateMessageSelection();
+        return;
+    }
+
+    if (action === "reply" && selected.length === 1) {
+        startPrivateMessageReply(selected[0].message, selected[0].own);
+        return;
+    }
+
+    if (action === "edit" && selected.length === 1) {
+        startPrivateMessageEdit(selected[0].message);
+        return;
+    }
+
+    const selectedText = usable
+        .map(item => String(item.message.content || "").trim())
+        .filter(Boolean)
+        .join("\n");
+
+    const copyText = selectedText || usable.map(item => {
+        const type = item.message.type;
+        return type === "image" ? "Photo message"
+            : type === "video" ? "Video message"
+            : type === "voice" ? "Voice message" : "";
+    }).filter(Boolean).join("\n");
+
+    if (action === "copy") {
+        if (!copyText) return;
+        try {
+            await navigator.clipboard.writeText(copyText);
+            clearPrivateMessageSelection();
+        } catch (err) {
+            await showMikiAppDialog({
+                title: "Copy failed",
+                message: "Unable to copy the selected messages."
+            });
+        }
+        return;
+    }
+
+    if (action === "share") {
+        if (!copyText) return;
+        try {
+            if (navigator.share) {
+                await navigator.share({ text: copyText });
+            } else {
+                await navigator.clipboard.writeText(copyText);
+            }
+            clearPrivateMessageSelection();
+        } catch (err) {
+            if (err.name !== "AbortError") {
+                await showMikiAppDialog({
+                    title: "Share failed",
+                    message: "Unable to share the selected messages."
+                });
+            }
+        }
+        return;
+    }
+
+    if (action === "delete") {
+        const panel = document.getElementById("privateChatPanel");
+        if (!panel?.dataset.conversationId) return;
+
+        const allOwn = selected.every(item => item.own);
+        let deleteFor = "me";
+
+        if (allOwn) {
+            const everyone = await showMikiAppDialog({
+                title: "Delete messages",
+                message: "Do you want to delete these messages for everyone?",
+                confirmText: "Delete for everyone",
+                cancelText: "Choose delete for me",
+                showCancel: true
+            });
+
+            if (everyone) {
+                deleteFor = "everyone";
+            } else {
+                const mine = await showMikiAppDialog({
+                    title: "Delete messages",
+                    message: "Delete the selected messages only for you?",
+                    confirmText: "Delete for me",
+                    cancelText: "Cancel",
+                    showCancel: true
+                });
+                if (!mine) return;
+            }
+        } else {
+            const mine = await showMikiAppDialog({
+                title: "Delete messages",
+                message: "Delete the selected messages only for you?",
+                confirmText: "Delete",
+                cancelText: "Cancel",
+                showCancel: true
+            });
+            if (!mine) return;
+        }
+
+        try {
+            for (const item of selected) {
+                await api("/api/chat/messages/" + encodeURIComponent(item.id), {
+                    method: "DELETE",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ deleteFor })
+                });
+            }
+            clearPrivateMessageSelection();
+            await loadPrivateMessages();
+        } catch (err) {
+            clearPrivateMessageSelection();
+            await loadPrivateMessages();
+            await showMikiAppDialog({
+                title: "Delete failed",
+                message: err.message || "Unable to delete the selected messages."
+            });
+        }
+    }
+}
+
+function renderPrivateMessage(message) {
     const panel = document.getElementById("privateChatPanel");
     const messages = document.getElementById("privateChatMessages");
     if (!panel || !messages) return;
@@ -6760,6 +7477,8 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
     const wrap = document.createElement("div");
     wrap.className = "private-message-wrap " + (own ? "own" : "other");
     if (message.id) wrap.dataset.messageId = String(message.id);
+        wrap.__privateMessageData = message;
+        wrap.__privateMessageOwn = !!own;
 
     const bubble = document.createElement("div");
     bubble.className = "private-message " + (own ? "own" : "other") +
@@ -6767,7 +7486,7 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
 
     const meta = document.createElement("div");
     meta.className = "private-message-meta";
-    meta.textContent = own ? "You" : (message.senderUsername || "Member").replace(/^@+/, "");
+    meta.style.display = "none";
 
     const body = document.createElement("div");
 
@@ -6783,7 +7502,9 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
         const replyReferenceContent = document.createElement("div");
         replyReferenceContent.className = "private-message-reply-reference-content";
 
-        if (message.replyTo.type === "voice") {
+        if (message.replyTo.deletedForEveryone || message.replyTo.deletedForMe) {
+            replyReferenceContent.textContent = "This message was deleted";
+        } else if (message.replyTo.type === "voice") {
             const voiceIcon = document.createElement("span");
             voiceIcon.className = "private-message-reply-reference-icon";
             voiceIcon.textContent = "🎤";
@@ -6828,7 +7549,13 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
         body.appendChild(replyReference);
     }
 
-    if (message.type === "image" && message.imageUrl) {
+    if (message.deletedForEveryone) {
+            const deletedText = document.createElement("div");
+            deletedText.textContent = "This message was deleted";
+            deletedText.style.fontStyle = "italic";
+            deletedText.style.opacity = "0.8";
+            body.appendChild(deletedText);
+        } else if (message.type === "image" && message.imageUrl) {
         const photo = document.createElement("img");
         photo.src = message.imageUrl;
         photo.alt = "Photo message";
@@ -7019,279 +7746,6 @@ body.theme-spark #app-screen .nav-tabs .nav-tab:first-child.active {
     bubble.appendChild(body);
     bubble.appendChild(footer);
 
-
-    {
-        const menu = document.createElement("div");
-        menu.className = "private-message-menu";
-
-        const replyButton = document.createElement("button");
-        replyButton.type = "button";
-        replyButton.textContent = "Reply";
-
-        replyButton.addEventListener("click", (event) => {
-            event.stopPropagation();
-            menu.classList.remove("is-visible");
-
-            const input = document.getElementById("privateChatInput");
-            const preview = document.getElementById("privateReplyPreview");
-            const previewTitle = document.getElementById("privateReplyPreviewTitle");
-            const previewText = document.getElementById("privateReplyPreviewText");
-            const cancelButton = document.getElementById("privateReplyCancel");
-
-            if (!input || !preview || !previewTitle || !previewText || !cancelButton) {
-                return;
-            }
-
-            // Switching to Reply cancels any active Edit state.
-            delete input.dataset.editingMessageId;
-            const editPreview = document.getElementById("privateEditPreview");
-            const editPreviewText = document.getElementById("privateEditPreviewText");
-            if (editPreview) {
-                editPreview.classList.add("hidden");
-                editPreview.setAttribute("aria-hidden", "true");
-            }
-            if (editPreviewText) editPreviewText.textContent = "";
-
-            input.dataset.replyToMessageId = message.id || "";
-            previewTitle.textContent =
-                "Replying to " + (own ? "your message" : (message.senderUsername || "Member"));
-            previewText.textContent =
-                message.type === "voice"
-                    ? "🎤 Voice message"
-                    : message.type === "image"
-                    ? "📷 Photo"
-                    : message.type === "video"
-                        ? "🎬 Video"
-                        : (message.content || "");
-
-            const previewMedia = document.getElementById("privateReplyPreviewMedia");
-if (previewMedia) {
-    previewMedia.replaceChildren();
-
-    if (message.type === "image" && message.imageUrl) {
-        const photo = document.createElement("img");
-        photo.src = message.imageUrl;
-        photo.alt = "Photo being replied to";
-        photo.style.cssText = "display:block;max-width:88px;max-height:64px;object-fit:cover;border-radius:6px;margin-top:4px;";
-        previewMedia.appendChild(photo);
-    } else if (message.type === "video" && message.videoUrl) {
-        const video = document.createElement("video");
-        video.src = message.videoUrl;
-        video.muted = true;
-        video.playsInline = true;
-        video.preload = "metadata";
-        video.style.cssText = "display:block;width:88px;height:56px;object-fit:cover;border-radius:6px;background:#000;margin-top:4px;pointer-events:none;";
-        previewMedia.appendChild(video);
-    }
-}
-preview.classList.remove("hidden");
-            preview.setAttribute("aria-hidden", "false");
-
-            cancelButton.onclick = () => {
-                delete input.dataset.replyToMessageId;
-                preview.classList.add("hidden");
-                preview.setAttribute("aria-hidden", "true");
-                previewText.textContent = "";
-                const cancelledReplyMedia = document.getElementById("privateReplyPreviewMedia");
-                if (cancelledReplyMedia) cancelledReplyMedia.replaceChildren();
-                input.focus();
-            };
-
-            input.focus();
-        });
-
-        if (message.type !== "voice" && message.type !== "image" && message.type !== "video") {
-            const copyButton = document.createElement("button");
-            copyButton.type = "button";
-            copyButton.textContent = "Copy";
-
-            copyButton.addEventListener("click", async (event) => {
-            event.stopPropagation();
-
-            try {
-                await navigator.clipboard.writeText(message.content || "");
-            } catch (error) {
-                const textarea = document.createElement("textarea");
-                textarea.value = message.content || "";
-                textarea.style.position = "fixed";
-                textarea.style.opacity = "0";
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand("copy");
-                textarea.remove();
-            }
-
-                menu.classList.remove("is-visible");
-            });
-
-            menu.appendChild(copyButton);
-        }
-
-        if (own && message.type !== "voice" && message.type !== "image" && message.type !== "video") {
-            const editButton = document.createElement("button");
-            editButton.type = "button";
-            editButton.textContent = "Edit";
-
-            editButton.addEventListener("click", (event) => {
-                event.stopPropagation();
-                menu.classList.remove("is-visible");
-
-                const input =
-                    document.getElementById("privateChatInput");
-
-                const editPreview =
-                    document.getElementById("privateEditPreview");
-
-                const editPreviewText =
-                    document.getElementById("privateEditPreviewText");
-
-                const editCancel =
-                    document.getElementById("privateEditCancel");
-
-                if (!input) return;
-
-                // Switching to Edit cancels any active Reply state.
-                delete input.dataset.replyToMessageId;
-                const replyPreview = document.getElementById("privateReplyPreview");
-                const replyPreviewText = document.getElementById("privateReplyPreviewText");
-                const replyPreviewMedia = document.getElementById("privateReplyPreviewMedia");
-                if (replyPreview) {
-                    replyPreview.classList.add("hidden");
-                    replyPreview.setAttribute("aria-hidden", "true");
-                }
-                if (replyPreviewText) replyPreviewText.textContent = "";
-                if (replyPreviewMedia) replyPreviewMedia.replaceChildren();
-
-                input.dataset.editingMessageId = message.id || "";
-                input.value = message.content || "";
-
-                if (editPreview) {
-                    editPreview.classList.remove("hidden");
-                    editPreview.setAttribute("aria-hidden", "false");
-                }
-
-                if (editPreviewText) {
-                    editPreviewText.textContent = message.content || "";
-                }
-
-                if (editCancel) {
-                    editCancel.onclick = () => {
-                        delete input.dataset.editingMessageId;
-                        input.value = "";
-
-                        if (editPreview) {
-                            editPreview.classList.add("hidden");
-                            editPreview.setAttribute("aria-hidden", "true");
-                        }
-
-                        if (editPreviewText) {
-                            editPreviewText.textContent = "";
-                        }
-
-                        input.focus();
-                    };
-                }
-
-                input.focus();
-                input.setSelectionRange(
-                    input.value.length,
-                    input.value.length
-                );
-            });
-
-            menu.appendChild(editButton);
-        }
-
-        menu.appendChild(replyButton);
-        menu.querySelectorAll("button").forEach(button => {
-            button.style.setProperty("background", "#ffffff", "important");
-            button.style.setProperty("background-image", "none", "important");
-            button.style.setProperty("color", "#111827", "important");
-            button.style.setProperty("border", "1px solid #d1d5db", "important");
-            button.style.setProperty("box-shadow", "none", "important");
-        });
-        bubble.appendChild(menu);
-
-        let pressTimer = null;
-        let longPressTriggered = false;
-
-        const closeMenu = () => {
-            menu.classList.remove("is-visible");
-        };
-
-        bubble.addEventListener("pointerdown", (event) => {
-            if (event.target.closest(".private-message-actions")) return;
-            if (event.pointerType === "mouse" && event.button !== 0) return;
-
-            longPressTriggered = false;
-
-            pressTimer = setTimeout(() => {
-                longPressTriggered = true;
-                menu.classList.add("is-visible");
-
-                menu.style.setProperty("left", "8px", "important");
-                menu.style.setProperty("top", "8px", "important");
-
-                requestAnimationFrame(() => {
-                    if (!menu.classList.contains("is-visible")) return;
-
-                    const bubbleRect = bubble.getBoundingClientRect();
-                    const menuRect = menu.getBoundingClientRect();
-                    const padding = 8;
-                    const gap = 8;
-
-                    let top = bubbleRect.top - menuRect.height - gap;
-                    if (top < padding) {
-                        top = bubbleRect.bottom + gap;
-                    }
-
-                    top = Math.max(
-                        padding,
-                        Math.min(top, window.innerHeight - menuRect.height - padding)
-                    );
-
-                    let left = bubbleRect.left + (bubbleRect.width - menuRect.width) / 2;
-                    left = Math.max(
-                        padding,
-                        Math.min(left, window.innerWidth - menuRect.width - padding)
-                    );
-
-                    menu.style.setProperty("left", `${left}px`, "important");
-                    menu.style.setProperty("top", `${top}px`, "important");
-                });
-            }, 500);
-        });
-
-        bubble.addEventListener("pointerup", () => {
-            clearTimeout(pressTimer);
-        });
-
-        bubble.addEventListener("pointerleave", () => {
-            clearTimeout(pressTimer);
-        });
-
-        bubble.addEventListener("pointercancel", () => {
-            clearTimeout(pressTimer);
-        });
-
-        bubble.addEventListener("contextmenu", (event) => {
-            event.preventDefault();
-        });
-
-        bubble.addEventListener("click", (event) => {
-            if (longPressTriggered) {
-                event.preventDefault();
-                event.stopPropagation();
-                longPressTriggered = false;
-            }
-        });
-
-        document.addEventListener("pointerdown", (event) => {
-            if (!bubble.contains(event.target)) {
-                closeMenu();
-            }
-        });
-    }
 
     wrap.appendChild(bubble);
     messages.appendChild(wrap);
@@ -7787,6 +8241,17 @@ async function startPrivateVoiceRecording() {
         return;
     }
 
+    if (!navigator.onLine || isOfflineMode) {
+        showMikiAppDialog({
+            title: "Voice Message",
+            message: "You're offline. Connect to the internet.",
+            icon: "⚠️",
+            confirmText: "OK",
+            showCancel: false
+        });
+        return;
+    }
+
     if (privateVoiceRecorder) {
         return;
     }
@@ -7921,6 +8386,10 @@ async function startPrivateVoiceRecording() {
                     `voice-message.${audioExtension}`
                 );
 
+                if (!navigator.onLine || isOfflineMode) {
+                    throw new Error("You're offline. Connect to the internet.");
+                }
+
                 console.time("VOICE_UPLOAD_REQUEST");
 
                 const uploadResponse = await fetch(
@@ -7940,6 +8409,10 @@ async function startPrivateVoiceRecording() {
                         uploadData.error ||
                         "Failed to upload voice message."
                     );
+                }
+
+                if (!navigator.onLine || isOfflineMode) {
+                    throw new Error("You're offline. Connect to the internet.");
                 }
 
                 const messageResponse = await fetch(
@@ -8007,7 +8480,9 @@ async function startPrivateVoiceRecording() {
                 console.error("Voice message error:", error);
                 showMikiAppDialog({
                     title: "Voice Message",
-                    message: error.message || "Failed to send voice message.",
+                    message: (!navigator.onLine || isOfflineMode)
+                        ? "You're offline. Connect to the internet."
+                        : (error.message || "Failed to send voice message."),
                     icon: "⚠️",
                     confirmText: "OK",
                     showCancel: false
@@ -8183,6 +8658,89 @@ privateVoiceButton?.addEventListener(
 
             if (nextBtn) {
                 nextBtn.addEventListener("click", nextPulse);
+            }
+
+
+            const privateMessagesList = document.getElementById("privateChatMessages");
+            const privateSelectionToolbar = document.getElementById("privateChatSelectionToolbar");
+            const privateSelectionCancel = document.getElementById("privateSelectionCancel");
+
+            privateSelectionCancel?.addEventListener("click", clearPrivateMessageSelection);
+
+            privateSelectionToolbar?.querySelectorAll("[data-selection-action]").forEach(button => {
+                button.addEventListener("click", () => {
+                    handlePrivateSelectionAction(button.dataset.selectionAction);
+                });
+            });
+
+            if (privateMessagesList && !privateMessagesList.dataset.selectionListenersBound) {
+                privateMessagesList.dataset.selectionListenersBound = "true";
+                let longPressTimer = null;
+                let suppressNextMessageClick = false;
+                let pointerStartX = 0;
+                let pointerStartY = 0;
+
+                const clearLongPress = () => {
+                    if (longPressTimer) clearTimeout(longPressTimer);
+                    longPressTimer = null;
+                };
+
+                privateMessagesList.addEventListener("pointerdown", event => {
+                    if (event.button !== 0) return;
+                    const wrap = event.target.closest(".private-message-wrap");
+                    if (!wrap || !privateMessagesList.contains(wrap)) return;
+                    if (event.target.closest("button, a, input, textarea, video, audio")) return;
+
+                    pointerStartX = event.clientX;
+                    pointerStartY = event.clientY;
+                    clearLongPress();
+
+                    longPressTimer = setTimeout(() => {
+                        longPressTimer = null;
+                        suppressNextMessageClick = true;
+                        if (!selectedPrivateMessageIds.has(wrap.dataset.messageId)) {
+                            togglePrivateMessageSelection(wrap);
+                        }
+                        setTimeout(() => {
+                            suppressNextMessageClick = false;
+                        }, 800);
+                    }, 500);
+                });
+
+                privateMessagesList.addEventListener("pointermove", event => {
+                    if (!longPressTimer) return;
+                    if (Math.abs(event.clientX - pointerStartX) > 10 ||
+                        Math.abs(event.clientY - pointerStartY) > 10) {
+                        clearLongPress();
+                    }
+                });
+
+                ["pointerup", "pointercancel", "pointerleave"].forEach(type => {
+                    privateMessagesList.addEventListener(type, clearLongPress);
+                });
+
+                privateMessagesList.addEventListener("contextmenu", event => {
+                    if (event.target.closest(".private-message-wrap")) event.preventDefault();
+                });
+
+                privateMessagesList.addEventListener("click", event => {
+                    const wrap = event.target.closest(".private-message-wrap");
+                    if (!wrap) return;
+
+                    if (suppressNextMessageClick) {
+                        suppressNextMessageClick = false;
+                        event.preventDefault();
+                        event.stopPropagation();
+                        return;
+                    }
+
+                    if (selectedPrivateMessageIds.size > 0) {
+                        if (event.target.closest("button, a, input, textarea")) return;
+                        event.preventDefault();
+                        event.stopPropagation();
+                        togglePrivateMessageSelection(wrap);
+                    }
+                }, true);
             }
 
             loadPulse();
@@ -8429,6 +8987,7 @@ privateVoiceButton?.addEventListener(
         function saveOfflineProfile(user) {
             if (!user || !user.username) return;
             const profile = {
+                id: user.id ? String(user.id).slice(0, 128) : '',
                 username: String(user.username).slice(0, 80),
                 bio: String(user.bio || '').slice(0, 300),
                 age: user.age || '',
@@ -8453,6 +9012,7 @@ privateVoiceButton?.addEventListener(
                 const saved = JSON.parse(localStorage.getItem(OFFLINE_PROFILE_KEY) || 'null');
                 if (!saved || typeof saved.username !== 'string' || !saved.username) return null;
                 return {
+                    id: typeof saved.id === 'string' ? saved.id : '',
                     username: saved.username,
                     bio: saved.bio || '',
                     age: saved.age || '',
@@ -8470,6 +9030,257 @@ privateVoiceButton?.addEventListener(
             try {
                 localStorage.removeItem(OFFLINE_PROFILE_KEY);
             } catch {}
+        }
+
+
+        // Private messages are cached separately for each account.
+        const PRIVATE_MESSAGE_DB = 'mikiconnect_private_cache_v1';
+        const PRIVATE_MESSAGE_STORE = 'messages';
+        const PRIVATE_CONVERSATION_STORE = 'conversations';
+        let privateMessageDBPromise = null;
+
+        function openPrivateMessageDB() {
+            if (privateMessageDBPromise) return privateMessageDBPromise;
+
+            privateMessageDBPromise = new Promise((resolve, reject) => {
+                if (!window.indexedDB) {
+                    reject(new Error('IndexedDB is not available'));
+                    return;
+                }
+
+                const request = indexedDB.open(PRIVATE_MESSAGE_DB, 2);
+
+                request.onupgradeneeded = () => {
+                    const db = request.result;
+                    if (!db.objectStoreNames.contains(PRIVATE_MESSAGE_STORE)) {
+                        db.createObjectStore(PRIVATE_MESSAGE_STORE, { keyPath: 'key' });
+                    }
+                    if (!db.objectStoreNames.contains(PRIVATE_CONVERSATION_STORE)) {
+                        db.createObjectStore(PRIVATE_CONVERSATION_STORE, { keyPath: 'key' });
+                    }
+                };
+
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            }).catch(error => {
+                privateMessageDBPromise = null;
+                throw error;
+            });
+
+            return privateMessageDBPromise;
+        }
+
+        async function saveCachedConversations(accountId, conversations) {
+            if (!accountId || !Array.isArray(conversations)) return;
+
+            try {
+                const db = await openPrivateMessageDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(PRIVATE_CONVERSATION_STORE, 'readwrite');
+                    tx.objectStore(PRIVATE_CONVERSATION_STORE).put({
+                        key: String(accountId),
+                        accountId: String(accountId),
+                        conversations,
+                        updatedAt: Date.now()
+                    });
+                    tx.oncomplete = resolve;
+                    tx.onerror = () => reject(tx.error);
+                    tx.onabort = () => reject(tx.error);
+                });
+            } catch (err) {
+                console.warn('Could not save cached conversations:', err);
+            }
+        }
+
+        async function loadCachedConversations(accountId) {
+            if (!accountId) return [];
+
+            try {
+                const db = await openPrivateMessageDB();
+                return await new Promise((resolve, reject) => {
+                    const tx = db.transaction(PRIVATE_CONVERSATION_STORE, 'readonly');
+                    const request = tx.objectStore(PRIVATE_CONVERSATION_STORE).get(String(accountId));
+                    request.onsuccess = () => {
+                        const record = request.result;
+                        resolve(record && Array.isArray(record.conversations)
+                            ? record.conversations
+                            : []);
+                    };
+                    request.onerror = () => reject(request.error);
+                });
+            } catch (err) {
+                console.warn('Could not load cached conversations:', err);
+                return [];
+            }
+        }
+
+        function privateMessageCacheKey(accountId, conversationId) {
+            if (!accountId || !conversationId) return null;
+            return String(accountId) + ':' + String(conversationId);
+        }
+
+        async function saveCachedPrivateMessages(accountId, conversationId, messages) {
+            const key = privateMessageCacheKey(accountId, conversationId);
+            if (!key || !Array.isArray(messages)) return;
+
+            try {
+                const db = await openPrivateMessageDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(PRIVATE_MESSAGE_STORE, 'readwrite');
+                    tx.objectStore(PRIVATE_MESSAGE_STORE).put({
+                        key,
+                        accountId: String(accountId),
+                        conversationId: String(conversationId),
+                        messages,
+                        updatedAt: Date.now()
+                    });
+                    tx.oncomplete = resolve;
+                    tx.onerror = () => reject(tx.error);
+                    tx.onabort = () => reject(tx.error);
+                });
+            } catch (error) {
+                console.warn('Private messages could not be cached:', error);
+            }
+        }
+
+        async function loadCachedPrivateMessages(accountId, conversationId) {
+            const key = privateMessageCacheKey(accountId, conversationId);
+            if (!key) return null;
+
+            try {
+                const db = await openPrivateMessageDB();
+                return await new Promise((resolve, reject) => {
+                    const tx = db.transaction(PRIVATE_MESSAGE_STORE, 'readonly');
+                    const request = tx.objectStore(PRIVATE_MESSAGE_STORE).get(key);
+                    request.onsuccess = () => {
+                        const record = request.result;
+                        resolve(record && Array.isArray(record.messages)
+                            ? record.messages : null);
+                    };
+                    request.onerror = () => reject(request.error);
+                });
+            } catch (error) {
+                console.warn('Cached private messages could not be loaded:', error);
+                return null;
+            }
+        }
+
+        async function clearCachedPrivateMessages(accountId, conversationId) {
+            const key = privateMessageCacheKey(accountId, conversationId);
+            if (!key) return;
+
+            try {
+                const db = await openPrivateMessageDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(PRIVATE_MESSAGE_STORE, 'readwrite');
+                    tx.objectStore(PRIVATE_MESSAGE_STORE).delete(key);
+                    tx.oncomplete = resolve;
+                    tx.onerror = () => reject(tx.error);
+                    tx.onabort = () => reject(tx.error);
+                });
+            } catch (error) {
+                console.warn('Private message cache could not be cleared:', error);
+            }
+        }
+
+        async function updateCachedPrivateMessageDeletion(accountId, conversationId, event) {
+            if (!accountId || !conversationId || !event || !event.messageId) return;
+
+            const messageId = String(event.messageId);
+            const messages = (await loadCachedPrivateMessages(accountId, conversationId)) || [];
+
+            if (event.deletedForEveryone) {
+                messages.forEach(item => {
+                    if (String(item.id || '') === messageId) {
+                        item.deletedForEveryone = true;
+                        item.deletedAt = event.deletedAt || new Date().toISOString();
+                        item.deletedBy = event.deletedBy || null;
+                        item.content = '';
+                        item.audioUrl = '';
+                        item.audioDuration = null;
+                        item.imageUrl = '';
+                        item.videoUrl = '';
+                    }
+
+                    if (item.replyTo && String(item.replyTo.id || item.replyTo.messageId || item.replyTo._id || '') === messageId) {
+                        item.replyTo.deletedForEveryone = true;
+                        item.replyTo.content = '';
+                        item.replyTo.audioUrl = '';
+                        item.replyTo.audioDuration = null;
+                        item.replyTo.imageUrl = '';
+                        item.replyTo.videoUrl = '';
+                    }
+                });
+            } else {
+                const remainingMessages = messages.filter(
+                    item => String(item.id || '') !== messageId
+                );
+
+                remainingMessages.forEach(item => {
+                    if (item.replyTo && String(item.replyTo.id || item.replyTo.messageId || item.replyTo._id || '') === messageId) {
+                        item.replyTo.deletedForMe = true;
+                        item.replyTo.content = '';
+                        item.replyTo.audioUrl = '';
+                        item.replyTo.audioDuration = null;
+                        item.replyTo.imageUrl = '';
+                        item.replyTo.videoUrl = '';
+                    }
+                });
+
+                await saveCachedPrivateMessages(accountId, conversationId, remainingMessages);
+                return;
+            }
+
+            await saveCachedPrivateMessages(accountId, conversationId, messages);
+        }
+
+        async function clearPrivateMessageCacheForAccount(accountId) {
+            if (!accountId) return;
+
+            try {
+                const db = await openPrivateMessageDB();
+
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(
+                        [PRIVATE_MESSAGE_STORE, PRIVATE_CONVERSATION_STORE],
+                        'readwrite'
+                    );
+
+                    const store = tx.objectStore(PRIVATE_MESSAGE_STORE);
+                    const request = store.openCursor();
+
+                    request.onsuccess = () => {
+                        const cursor = request.result;
+                        if (!cursor) return;
+                        if (cursor.value.accountId === String(accountId)) cursor.delete();
+                        cursor.continue();
+                    };
+
+                    tx.objectStore(PRIVATE_CONVERSATION_STORE).delete(String(accountId));
+
+                    tx.oncomplete = resolve;
+                    tx.onerror = () => reject(tx.error);
+                    tx.onabort = () => reject(tx.error);
+                });
+            } catch (error) {
+                console.warn('Account private cache could not be cleared:', error);
+            }
+        }
+
+        async function cachePrivateMessage(accountId, conversationId, message) {
+            if (!message) return;
+            const messages =
+                (await loadCachedPrivateMessages(accountId, conversationId)) || [];
+
+            const messageId = String(message.id || '');
+            const index = messages.findIndex(item =>
+                messageId && String(item.id || '') === messageId
+            );
+
+            if (index >= 0) messages[index] = message;
+            else messages.push(message);
+
+            await saveCachedPrivateMessages(accountId, conversationId, messages);
         }
 
         let backOnlineTimer = null;
@@ -8635,7 +9446,9 @@ privateVoiceButton?.addEventListener(
                         const authError = document.getElementById('authError');
                         if (authError) {
                             authError.style.color = '#ffd27d';
-                            authError.textContent = 'Unable to connect. Please check your internet connection.';
+                            authError.textContent = !navigator.onLine
+                                ? "You're offline. Connect to the internet."
+                                : 'Unable to connect. Please check your internet connection.';
                         }
                     }
                 }
@@ -8646,10 +9459,7 @@ privateVoiceButton?.addEventListener(
 
 
         window.addEventListener('online', () => {
-            isOfflineMode = false;
-            updateOfflineNotice();
-            showBackOnlineNotice();
-            checkSession();
+            checkServerConnectivity();
         });
 
         window.addEventListener('offline', () => {
@@ -8684,7 +9494,32 @@ privateVoiceButton?.addEventListener(
                         credentials: 'same-origin',
                         signal: controller.signal
                     });
-                    reachable = response.ok;
+                    reachable = false;
+
+                    if (response.ok && navigator.onLine) {
+                        const internetController = new AbortController();
+                        const internetTimeout = setTimeout(
+                            () => internetController.abort(),
+                            4000
+                        );
+
+                        try {
+                            await fetch(
+                                'https://connectivitycheck.gstatic.com/generate_204',
+                                {
+                                    method: 'GET',
+                                    mode: 'no-cors',
+                                    cache: 'no-store',
+                                    signal: internetController.signal
+                                }
+                            );
+                            reachable = true;
+                        } catch {
+                            reachable = false;
+                        } finally {
+                            clearTimeout(internetTimeout);
+                        }
+                    }
                 } finally {
                     clearTimeout(timeout);
                 }
@@ -8693,8 +9528,6 @@ privateVoiceButton?.addEventListener(
             } finally {
                 healthCheckRunning = false;
             }
-
-            if (reachable === serverReachable) return;
 
             serverReachable = reachable;
 
@@ -8712,7 +9545,8 @@ privateVoiceButton?.addEventListener(
                 isOfflineMode = false;
                 updateOfflineNotice();
                 showBackOnlineNotice();
-                checkSession();
+                showApp();
+                loadNotifications();
             }
 
         }
@@ -8820,6 +9654,11 @@ privateVoiceButton?.addEventListener(
             try {
                 await api('/api/auth/logout', { method: 'POST' });
             } catch {}
+
+            const previousAccountId = me && me.id ? String(me.id) : null;
+            if (previousAccountId) {
+                clearPrivateMessageCacheForAccount(previousAccountId);
+            }
 
             me = null;
             clearOfflineProfile();
@@ -8958,7 +9797,7 @@ privateVoiceButton?.addEventListener(
             });
         }
 
-        
+
 let greenHeartNotifications = [];
 let blueStarNotifications = [];
 let activeNotificationKind = null;
@@ -9495,6 +10334,13 @@ let sparkPopupTimer = null;
                         return;
                     }
 
+                    const accountId = me && me.id ? String(me.id) : null;
+                    const conversationId = String(panel.dataset.conversationId);
+
+                    if (accountId) {
+                        cachePrivateMessage(accountId, conversationId, message);
+                    }
+
                     renderPrivateMessage(message);
 
                     const messages =
@@ -9504,21 +10350,75 @@ let sparkPopupTimer = null;
                         messages.scrollTop = messages.scrollHeight;
                     }
 
-                    markConversationRead(panel.dataset.conversationId);
+                    if (!isOfflineMode) {
+                        markConversationRead(conversationId);
+                    }
                 });
 
-                socket.on('privateMessagesCleared', event => {
+                socket.on('privateMessageDeleted', async event => {
+    if (!event || !event.conversationId || !event.messageId) return;
+
+    const accountId = me && me.id ? String(me.id) : null;
+    const conversationId = String(event.conversationId);
+
+    if (accountId) {
+        await updateCachedPrivateMessageDeletion(
+            accountId,
+            conversationId,
+            event
+        );
+    }
+
+    const panel = document.getElementById('privateChatPanel');
+
+    if (
+        !panel ||
+        panel.classList.contains('hidden') ||
+        String(panel.dataset.conversationId || '') !== conversationId
+    ) {
+        return;
+    }
+
+    if (event.deletedForEveryone) {
+        // Reload the server history so the deletion notice stays
+        // in the message's original chronological position.
+        await loadPrivateMessages();
+        return;
+    }
+
+    const messageId = String(event.messageId);
+    const messages = document.getElementById('privateChatMessages');
+
+    if (!messages) return;
+
+    const wrapper = messages.querySelector(
+        '[data-message-id="' + messageId + '"]'
+    );
+
+    if (wrapper) {
+        wrapper.remove();
+    }
+});
+
+socket.on('privateMessagesCleared', event => {
                     if (!event || !event.conversationId) return;
 
                     const panel = document.getElementById('privateChatPanel');
 
                     if (
                         !panel ||
-                        panel.classList.contains('hidden') ||
                         String(panel.dataset.conversationId || '') !== String(event.conversationId)
                     ) {
                         return;
                     }
+
+                    const accountId = me && me.id ? String(me.id) : null;
+
+                    if (accountId) {
+                        clearCachedPrivateMessages(accountId, event.conversationId);
+                    }
+
+                    if (panel.classList.contains('hidden')) return;
 
                     const messages =
                         document.getElementById('privateChatMessages');
@@ -9563,10 +10463,16 @@ let sparkPopupTimer = null;
                         Boolean(event.active)
                     );
 
+                    const panel = document.getElementById('privateChatPanel');
+                    if (panel && String(panel.dataset.otherUserId) === String(event.userId)) {
+                        const status = document.getElementById('privateChatStatus');
+                        if (status) status.textContent = event.active ? 'Online' : '';
+                    }
+
                     renderChatConversationList();
                 });
 
-                socket.on('connect', () => {
+                socket.on('connect', async () => {
                     const panel =
                         document.getElementById('privateChatPanel');
 
@@ -9579,6 +10485,11 @@ let sparkPopupTimer = null;
                             'joinPrivateChat',
                             panel.dataset.conversationId
                         );
+
+                        await loadPrivateMessages();
+                        await loadChatConversations();
+                    } else {
+                        await loadChatConversations();
                     }
                 });
 
@@ -11498,6 +12409,10 @@ const saveProfile = document.getElementById('saveProfileBtn');
             let objectUrl = null;
 
             try {
+                if (!navigator.onLine || isOfflineMode) {
+                    if (status) status.textContent = "You're offline. Connect to the internet.";
+                    return;
+                }
                 if (messages) {
                     objectUrl = URL.createObjectURL(file);
 
@@ -11583,7 +12498,11 @@ const saveProfile = document.getElementById('saveProfileBtn');
                 if (status) status.textContent = "";
             } catch (err) {
                 if (pendingWrap) pendingWrap.remove();
-                if (status) status.textContent = err.message || "Unable to send photo or video.";
+                if (status) {
+                    status.textContent = (!navigator.onLine || isOfflineMode)
+                        ? "You're offline. Connect to the internet."
+                        : (err.message || "Unable to send photo or video.");
+                }
             } finally {
                 if (objectUrl) URL.revokeObjectURL(objectUrl);
             }
@@ -11979,6 +12898,10 @@ const saveProfile = document.getElementById('saveProfileBtn');
       alert("Open a private chat first.");
       return;
     }
+    if (!navigator.onLine || isOfflineMode) {
+      alert("You're offline. Connect to the internet.");
+      return;
+    }
     if (typeof socket === "undefined" || !socket || !socket.connected) {
       alert("Connecting to real-time chat. Please try again.");
       return;
@@ -12024,7 +12947,9 @@ const saveProfile = document.getElementById('saveProfileBtn');
     } catch (err) {
       await mcEndCall(false);
       mcCallUi(true);
-      mcCallStatus(err.message || "Unable to start the call.");
+      mcCallStatus((!navigator.onLine || isOfflineMode)
+        ? "You're offline. Connect to the internet."
+        : (err.message || "Unable to start the call."));
     } finally {
       makingOffer = false;
     }
@@ -12060,7 +12985,9 @@ const saveProfile = document.getElementById('saveProfileBtn');
       mcCallStatus("Connecting…");
     } catch (err) {
       await mcEndCall(true);
-      mcCallStatus(err.message || "Unable to accept the call.");
+      mcCallStatus((!navigator.onLine || isOfflineMode)
+        ? "You're offline. Connect to the internet."
+        : (err.message || "Unable to accept the call."));
     }
   }
 
